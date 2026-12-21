@@ -2,11 +2,14 @@
 
 21 dic 2026. Todo lo demás está hecho en el kit. Precios aproximados: confírmalos al contratar. Ninguna clave va en el chat: se guarda como secreto (Cloudflare `wrangler secret put` o Supabase).
 
-## Ya, para la demo de InSol (unos 20 minutos)
+Hecho: repositorio privado `medianocommerce/agencia-am-kit` con el kit entero (21 dic).
+
+Manu (21 dic): ElevenLabs, Stripe y el conector de Notion, más adelante.
+
+## Ya, para la demo de InSol (unos 10 minutos)
 
 | # | Qué | Enlace y cómo | Suscripción |
 | --- | --- | --- | --- |
-| 1 | Repositorio privado del kit | Crea en https://github.com/new un repositorio vacío y privado llamado `agencia-am-kit` (o una organización de la agencia en https://github.com/organizations/plan, gratis). Añádelo al proyecto en Ajustes del proyecto > Recursos. Claude lo sube entero | Gratis |
 | 2 | Clave de la API de Claude para el asistente de las webs | https://console.anthropic.com/settings/keys > Create Key, una por cliente. En https://console.anthropic.com/settings/limits pon un tope de gasto mensual (p. ej. 20 €). Guárdala tú como secreto del Worker | Por uso; un asistente de pyme suele costar pocos euros al mes |
 | 3 | ElevenLabs (voz del vídeo de la demo) | https://elevenlabs.io/app/settings/api-keys > crear clave; guárdala en `.env` del kit | Starter, unos 5 $/mes (incluye uso comercial) |
 | 4 | Ordenador (5 min) | Descomprime `kit-agencia-am.zip` fuera de OneDrive (p. ej. `C:\agencia`), ábrelo en Claude Code y ejecuta: `/plugin install security-guidance@claude-plugins-official`, `/plugin install pr-review-toolkit@claude-plugins-official`, `/plugin install hookify@claude-plugins-official` y, en la terminal, `npx skills add remotion-dev/skills` | Gratis |
