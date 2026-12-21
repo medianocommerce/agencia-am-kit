@@ -1,9 +1,11 @@
 """Comprobación de maquetación antes de cada publicación (heredada de Palanca, 14 dic 2026).
+# Requisitos: pip install playwright && python -m playwright install chromium
 Uso: python3 herramientas/qa-maquetacion.py [carpeta_de_la_web]   (por defecto ./dist)
 Sirve la carpeta en :4200 si hace falta y revisa cada página .html a 390 y 1280 px.
 Falla con: cosas más anchas que su tarjeta, barras que tapan botones, pestañas que tocan el borde,
 franjas pegajosas sin fondo y desplazamiento lateral. Páginas concretas: QA_PAGES="index.html,servicios.html#precio"."""
 import asyncio, subprocess, sys, time, urllib.request, os, glob
+from playwright.async_api import async_playwright
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'dist'); B = 'http://localhost:4200/'
 _pages = os.environ.get('QA_PAGES')
 if _pages: _list = [p.strip() for p in _pages.split(',') if p.strip()]

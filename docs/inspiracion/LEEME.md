@@ -102,3 +102,5 @@ Licencias que afectan a código: React Bits es MIT + Commons Clause ([repositori
 
 ---
 
+
+- `referencias-3d-manu.md`: qué tienen en común los vídeos 3D de referencia de Manu y el método probado en la demo de InSol (pendiente de su visto bueno).
