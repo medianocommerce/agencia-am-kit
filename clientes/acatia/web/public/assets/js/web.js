@@ -82,8 +82,8 @@ function trazar() {
       codo(cx, top, top - (T === 'globo' ? (m ? 26 : 50) : m ? 34 : 46)); marcas.push([el, pts.length - 1, gemelo]);
       for (let a = 0; a <= 60; a++) { const q = a / 60 * Math.PI; add(cx + r * Math.sin(q), cy - r * Math.cos(q)); gemelo.push([cx - r * Math.sin(q), cy - r * Math.cos(q)]); } y = fondo; x = cx;
     } else {
-      const g = el.classList.contains('btn') ? 5 : 0, r = Math.min(el.classList.contains('btn') ? 31 : 22, b.height / 2 + g), i = l - g, d = l + b.width + g; top = t - g; fondo = t + b.height + g; cx = (i + d) / 2;
-      codo(cx, top, el.dataset.cruce ? y + 40 : top - (g ? 24 : 44)); marcas.push([el, pts.length - 1, gemelo]);
+      const g = el.classList.contains('btn') ? 5 : 2, r = Math.min(el.classList.contains('btn') ? 31 : 22, b.height / 2 + g), i = l - g, d = l + b.width + g; top = t - g; fondo = t + b.height + g; cx = (i + d) / 2;
+      codo(cx, top, el.dataset.cruce && !m ? y + 40 : top - (g > 2 ? 24 : 44)); marcas.push([el, pts.length - 1, gemelo]);
       const lado = (s, sale) => { const e = s > 0 ? d : i; sale(e - s * r, top); for (let a = 1; a <= 8; a++) { const q = a / 8 * Math.PI / 2; sale(e - s * r + s * r * Math.sin(q), top + r - r * Math.cos(q)); } sale(e, fondo - r); for (let a = 1; a <= 8; a++) { const q = a / 8 * Math.PI / 2; sale(e - s * r + s * r * Math.cos(q), fondo - r + r * Math.sin(q)); } sale(cx, fondo); };
       lado(1, add); gemelo.push([cx, top]); lado(-1, (a, c) => gemelo.push([a, c])); y = fondo; x = cx;
     }
@@ -145,14 +145,14 @@ const PREG = [['Mañana hay una crisis.', '¿Sabe cada persona qué le toca hace
 const OPC = ['Sí, y lo hemos probado', 'Está escrito, pero sin probar', 'No lo sé'], pila = $('.pila'), caja = $('.pregunta'); let resp = [];
 { let h = ''; const N = 44, ex = (a, b, t) => a + (b - a) * t; for (let i = 0; i < N; i++) { const y = 320 - (i + .5) / N * 284, t = (320 - y) / 284, iz = ex(60, 155, t), de = ex(333, 243, t), tr = y > 240 ? [[iz, ex(108, 134, (320 - y) / 80)], [ex(286, 262, (320 - y) / 80), de]] : y > 201 || y < 48 ? [[iz, de]] : [[iz, ex(147, 197, (201 - y) / 153)], [ex(248, 197, (201 - y) / 153), de]]; for (const [a, b] of tr) h += `<rect data-q="${Math.min(3, Math.floor(t * 4))}" x="${(a - 47).toFixed(1)}" y="${(y - 36).toFixed(1)}" width="${(b - a).toFixed(1)}" height="6"/>`; } pila.innerHTML = h; }
 const tiras = $$('rect', pila), az = tiras.map((_, i) => [Math.sin(i * 12.9) * 1, Math.cos(i * 7.3) * 1]);
-function apila() { tiras.forEach((r, i) => { const a = resp[+r.dataset.q], k = a === 0 ? 0 : a === 1 ? 9 : a === 2 ? 34 : 3; r.classList.toggle('firme', a === 0); r.style.transform = `translate(${az[i][0] * k}px,${az[i][1] * k * .16}px) rotate(${az[i][1] * k * .28}deg)`; r.style.transformBox = 'fill-box'; r.style.transformOrigin = 'center'; }); }
+function apila() { tiras.forEach((r, i) => { const a = resp[+r.dataset.q], k = a === 0 ? 0 : a === 1 ? 18 : a === 2 ? 34 : 3; r.classList.toggle('firme', a === 0); r.style.transform = `translate(${az[i][0] * k}px,${az[i][1] * k * .16}px) rotate(${az[i][1] * k * .28}deg)`; r.style.transformBox = 'fill-box'; r.style.transformOrigin = 'center'; }); }
 function pregunta(foco) {
   const i = resp.length, h = document.createElement('div'); caja.replaceChildren();
   const pon = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; caja.append(e); return e; };
   let tit; h.className = 'opciones';
   if (i < 4) { tit = pon('h3', PREG[i][0]); pon('p', PREG[i][1]); OPC.forEach((o, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.onclick = () => { resp.push(k); apila(); pregunta(true); }; h.append(b); }); }
   else {
-    const s = resp.filter((x) => !x).length; tit = pon('h3', s === 4 ? 'Tu sistema está en marcha.' : s ? `${s} de 4 situaciones están probadas.` : 'De momento, se quedó en el papel.');
+    const s = resp.filter((x) => !x).length; tit = pon('h3', s === 4 ? 'Las 4 situaciones están probadas.' : s ? `${s} de 4 situaciones están probadas.` : 'De momento, se quedó en el papel.');
     pon('p', s === 4 ? 'Un especialista puede contrastarlo contigo en una sesión sin coste.' : 'Las hojas sueltas son lo que hoy no podrías demostrar. Un especialista puede revisarlo contigo en una sesión sin coste.');
     const a = document.createElement('a'); a.className = 'btn'; a.href = '#contacto'; a.textContent = 'Hablar con un especialista'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Repetir'; b.onclick = () => { resp = []; apila(); pregunta(true); }; h.append(a, b);
   }
@@ -175,7 +175,7 @@ async function tresD() {
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !quieto) papel.raton(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
     globo = M.globo($('#globo'), SEDES, { movil: movil() }); globo.arranca(); globo.ir(0); let sel = 0;
     globo.cada((ps) => ps.forEach((q, i) => { rot[i].style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translate(${i === 1 ? '-108%' : '10px'},${i === 1 ? '20%' : '-120%'})`; rot[i].style.opacity = q.ver && (i === sel || !(movil() && sel < 2 && i < 2)) ? 1 : 0; }));
-    bot.forEach((b, i) => { b.onclick = () => { sel = i; globo.ir(i); bot.forEach((c) => c.setAttribute('aria-pressed', c === b)); }; });
+    bot.forEach((b, i) => { b.onclick = () => { sel = i; globo.ir(i); if (movil()) $('.globo').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); bot.forEach((c) => c.setAttribute('aria-pressed', c === b)); }; });
     new IntersectionObserver((e) => { const v = e.at(-1).isIntersecting; if (!v || $('.globo').classList.contains('on')) globo.activo(v); }).observe($('.globo'));
     window.__e = { papel, globo };
   } catch (err) { console.warn('Sin 3D:', err.message); document.documentElement.classList.add('sin3d'); }

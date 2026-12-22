@@ -163,7 +163,7 @@ export function globo(lienzo, sedes, { movil }) {
     const a = en(base.lo, base.la), b = en(s.lo, s.la), dist = a.distanceTo(b), c = new THREE.CubicBezierCurve3(a, a.clone().lerp(b, .25).normalize().multiplyScalar(1 + dist * .32), a.clone().lerp(b, .75).normalize().multiplyScalar(1 + dist * .32), b);
     const t = new THREE.Mesh(new THREE.TubeGeometry(c, 90, .0055, 6), new THREE.MeshBasicMaterial({ color: TURQUESA })); t.geometry.setDrawRange(0, 0); g.add(t); arcos.push(t);
   });
-  const rot = { x: .46, y: -.5, tx: .46, ty: .66 }; let W = 1, H = 1, tr = 0, act = false, t0 = 0, arr = null, elegida = 0, v = new THREE.Vector3();
+  const rot = { x: .46, y: .1, tx: .46, ty: .66 }; let W = 1, H = 1, tr = 0, act = false, t0 = 0, arr = null, elegida = 0, v = new THREE.Vector3();
   function pinta() {
     g.rotation.set(rot.x, rot.y, 0); g.updateMatrixWorld();
     arcos.forEach((a, i) => a.geometry.setDrawRange(0, Math.floor(lim(tr * 1.6 - i * .3) * 90) * 36));
