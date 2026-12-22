@@ -7,6 +7,7 @@ description: Lista paso a paso para publicar la web de un cliente con la infraes
 
 ## 0. Antes
 
+- Ensayo hecho y cómo volver atrás escrito en `informes/lanzamiento-<fecha>.md`. `qa-criticas.py` con `FALLOS: 0` sobre lo que se va a publicar: detecta los estilos y scripts sin huella de versión, que dejan al visitante con la web vieja.
 - Sí de Manu escrito en `progreso.md`. Segundo pago cobrado. `calidad` con veredicto «cerrada».
 - Dominio registrado a nombre del cliente. Si está en otro registrador, solo se cambian los servidores DNS a Cloudflare (no hace falta transferirlo).
 - Inventario de los registros DNS actuales (sobre todo MX y TXT del correo): se copian todos antes de cambiar nada.

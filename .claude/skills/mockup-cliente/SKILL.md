@@ -5,6 +5,8 @@ description: Flujo de la agencia para crear el mockup o la web completa de un cl
 
 # Mockup y web de cliente
 
+Esta skill es la construcción de las páginas dentro de `/proceso-web`. Si no hay una validación de dirección de Manu en `progreso.md`, para y empieza por ahí.
+
 La demo de venta se construye siempre al nivel de la web Completa de 5.000 € (3D, asistente de IA, presupuestador y SEO), para poder quitar piezas en la negociación. Un mockup rápido de prospección es la portada y una página de servicio. Un mockup funcional completo es la web entera navegable, con formularios y herramientas en modo demo, lista para conectar a la nube y al dominio.
 
 ## Entradas obligatorias
@@ -18,8 +20,8 @@ La demo de venta se construye siempre al nivel de la web Completa de 5.000 € (
 3. **Construcción** (`interfaz`, `marca-movimiento`, `desarrollo`): Astro o HTML estático, CSS propio con variables, sin plantillas de terceros. Imágenes reales del cliente primero; las de Higgsfield con coste aprobado.
 4. **Herramientas**: presupuestador (`/presupuestador-instantaneo`) y asistente (`/asistente-ia-web`) si se pidieron, en modo demo.
 5. **Pendientes**: legal y datos que faltan con `/pendientes-del-cliente`, visibles en la demo como avisos discretos en las páginas afectadas y en una página `/pendientes` privada para Manu.
-6. **Revisión**: `revisor-frontera`, `revisor-seguridad`, `direccion-de-arte`, `calidad`. Máximo dos rondas.
-7. **Entrega**: carpeta `web/dist` lista para `wrangler deploy`, publicada en `demo.<dominio-agencia>/<cliente>` o en un `*.workers.dev`, con `<meta name="robots" content="noindex">` y `X-Robots-Tag: noindex`. Se borra a los 30 días si no hay venta.
+6. **Revisión** con `/revision-antes-de-manu`. Máximo dos rondas.
+7. **Entrega**: enlace privado para Manu y, tras su sí, la copia protegida con `/preparar-maqueta-cliente`. Se borra a los 30 días si no hay venta.
 
 ## Señales de slop que devuelven el trabajo
 

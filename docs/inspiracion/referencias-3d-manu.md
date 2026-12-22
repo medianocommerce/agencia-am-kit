@@ -1,6 +1,6 @@
 # Portadas «3D» que cuentan la empresa con el scroll: qué pide Manu y cómo se hace
 
-> Copiado del hilo de InSol el 21 dic 2026. Manu aún no ha aprobado la segunda portada: no es método aprobado todavía.
+> Actualizado el 22 dic 2026. **Manu rechazó también la segunda portada, la maqueta de estudio** («dibujos animados o plastilina»), y aprobó la tercera, el plano técnico dibujado en tinta («nos gusta»). Lo que sigue explica sus referencias y por qué falló la primera; el método que vale es la skill `/historia-con-scroll`. El plano técnico es el estilo de InSol, no el de todos: cada negocio lleva el suyo.
 
 21 dic 2026. Escrito desde el hilo de la demo de InSol Renovables, después de que Manu rechazara la primera portada («parece IA», «no has entendido los ejemplos») y con la segunda ya montada. Manu todavía no ha dado su opinión sobre la segunda: lo de «qué funciona» es lo que se ha construido y probado, no un visto bueno suyo.
 

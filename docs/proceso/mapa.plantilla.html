@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa de la agencia</title>
+<meta name="claude:search" content="Mapa interactivo del proceso de una agencia de webs: diagrama de flujo por carriles con lo que hace cada socio, Claude y el cliente, desde encontrar al cliente hasta el mantenimiento mensual. Se filtra por persona y cada paso se abre con su lista, sus agentes y sus skills. Incluye críticas, equipo y coste. Verde oscuro, coral y papel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e6ebe4,#0a1f19);--ink:light-dark(#0e2a22,#e6ebe4);--suave:light-dark(#48605a,#a3b8af);
+  --hoja:light-dark(#fff,#143229);--linea:light-dark(#0e2a22,#7f9b90);--raya:light-dark(#c3d0c4,#234a3e);
+  --noche:light-dark(#0e2a22,#061510);--coral:#ff5436;--tinta:#0e2a22;--papel:#e6ebe4;
+  --aviso:light-dark(#b32a10,#ff9680)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.cifra{font-family:"Funnel Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+.ancho{width:min(1240px,100% - 32px);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* Cabecera: el recorrido entero en una línea */
+header{background:var(--noche);color:var(--papel);padding:36px 0 0}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:16ch}
+header p{max-width:62ch;margin-top:12px;color:#c5d5c4}
+#ruta{display:block;width:100%;height:300px;margin-top:20px;overflow:visible}
+#ruta text{font:600 14px "Funnel Sans",system-ui,sans-serif;fill:var(--papel)}
+#ruta .via{stroke:#2b5145;stroke-width:1}
+#ruta .tren{fill:none;stroke:#8fb0a2;stroke-width:2}
+#ruta a{cursor:pointer}#ruta a rect{fill:transparent}#ruta a:hover rect{fill:#ffffff12}#ruta a:focus-visible rect{fill:#ffffff24}
+nav{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 18px;min-height:48px;text-decoration:none;font-weight:600;border-radius:12px 12px 0 0;color:#c5d5c4}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.tiras{display:none}
+
+/* Carriles */
+.personas{position:sticky;top:0;z-index:6;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--raya)}
+.personas>div,.paso{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}
+.persona{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:12px;border:2px solid transparent}
+.persona b{flex:none;font:700 19px/1.1 "Funnel Display",system-ui,sans-serif}
+.persona span{color:var(--suave);font-size:14px;line-height:1.25}
+.persona i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.persona:hover{border-color:var(--raya)}.persona[aria-pressed=true]{border-color:var(--ink);background:var(--hoja)}
+i.manu{background:var(--coral);border-color:var(--coral)!important}i.adrian{background:var(--ink)}i.claude{background:var(--hoja)}i.cliente{border-radius:4px!important;background:var(--hoja)}
+#lienzo{position:relative;padding:8px 0 72px}
+#hilo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#hilo path{fill:none;stroke:var(--linea);stroke-width:2}
+#hilo .vuelta{stroke:var(--coral);stroke-dasharray:3 6;stroke-linecap:round;stroke-width:2.5}
+#hilo .punta{fill:var(--coral);stroke:none}
+.etapa>header{all:unset;display:block;position:relative;z-index:1;background:var(--bg);padding:44px 0 22px}
+.etapa:first-child>header{padding-top:28px}
+.etapa h2{font-size:clamp(26px,3vw,34px);font-weight:700}
+.etapa header p{color:var(--suave);max-width:66ch;margin-top:6px}
+.paso{margin-bottom:26px;position:relative}
+.ficha{position:relative;z-index:2;display:block;width:100%;min-height:52px;padding:12px 40px 12px 14px;border-radius:12px;background:var(--hoja);border:1.5px solid var(--raya);line-height:1.3;transition:transform .2s}
+.ficha b{display:block;font-weight:600}.ficha small{display:block;font-size:14px;color:var(--suave);margin-top:3px}
+.ficha .quien{display:none}
+.ficha::after{content:"";position:absolute;right:16px;top:19px;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.ficha[aria-expanded=true]::after{transform:rotate(-135deg);top:23px}
+.manu .ficha{border-color:var(--coral)}
+.adrian .ficha{background:var(--ink);border-color:var(--ink);color:var(--bg)}.adrian .ficha small{color:inherit;opacity:.82}
+.cliente .ficha{border:1.5px solid var(--ink);border-radius:3px}
+.validacion .ficha{background:var(--coral);color:var(--tinta);padding-block:16px}.validacion .ficha small{color:inherit}
+.validacion .ficha b{font:700 20px/1.15 "Funnel Display",system-ui,sans-serif}
+@media(hover:hover){.ficha:hover{transform:translateY(-2px)}}
+.manu .ficha{grid-column:1}.claude .ficha{grid-column:2}.adrian .ficha{grid-column:3}.cliente .ficha{grid-column:4}
+.detalle{grid-column:1/-1;position:relative;z-index:3;margin-top:12px;background:var(--hoja);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;box-shadow:0 12px 32px -18px #0e2a2280}
+.detalle h3{font:600 15px/1.3 "Funnel Sans",system-ui,sans-serif;margin-bottom:6px;color:var(--suave)}
+.detalle .que{grid-column:1/-1;font-size:18px;max-width:68ch}
+.detalle li{padding:3px 0 3px 22px;position:relative}
+.detalle .lista li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border:1.5px solid var(--suave);border-radius:3px}
+.detalle .plano li{padding-left:0}
+.detalle .falta{color:var(--aviso)}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+/* Otras vistas */
+.vista{padding:40px 0 72px}.vista>h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+.vista>p{max-width:66ch;margin-top:10px;color:var(--suave)}
+.criticas,.agentes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
+.criticas li,.agentes li{padding:20px 0;border-top:1px solid var(--raya)}
+.criticas h3,.agentes h3{font-size:20px}
+.criticas q{display:block;quotes:none;margin:6px 0 8px;color:var(--suave)}
+.criticas small{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+.agentes p{margin-top:6px}.agentes small{display:block;font-size:14px;color:var(--suave);margin-top:8px}
+.agentes button{text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.coste{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;margin-top:28px;align-items:start}
+.cifra{font-size:clamp(64px,10vw,120px);font-weight:700}
+.barras li{padding:10px 0}.barras div{display:flex;justify-content:space-between;gap:16px}
+.barras i{display:block;height:14px;margin-top:6px;border-radius:7px;background:var(--ink);min-width:4px}
+.barras li:last-child i{background:var(--coral)}
+.barras small{font-size:14px;color:var(--suave)}
+
+@media(max-width:899px){
+  header{padding-top:28px}#ruta{height:180px}
+  .tiras{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .tiras a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #42685b;border-radius:22px;text-decoration:none;font-size:15px}
+  .personas{padding:8px 0}.personas>div{column-gap:4px}
+  .persona{flex-direction:column;gap:3px;padding:6px 2px;text-align:center}.persona i{width:12px;height:12px}
+  .persona b{font-size:16px}.persona span{display:none}
+  .paso{grid-template-columns:minmax(0,1fr);padding-left:72px;margin-bottom:12px}
+  .paso .ficha{grid-column:1}.ficha .quien{display:block;font-size:14px;margin:0}
+  .paso .detalle{margin-left:-72px;grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}
+  .detalle .que{font-size:17px}
+  .etapa>header{padding:32px 0 16px}
+  nav{gap:0}nav a{padding:12px 11px;font-size:15px}
+  .criticas,.agentes,.coste{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <h1>Una web, de la primera llamada al mes doce</h1>
+    <p id="resumen"></p>
+    <svg id="ruta" role="group" aria-label="Recorrido completo por personas y etapas"></svg>
+    <div class="tiras" id="tiras"></div>
+    <nav aria-label="Vistas">
+      <a href="#mapa">Mapa</a><a href="#criticas">Lo que no se repite</a><a href="#equipo">Agentes</a><a href="#coste">Coste</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="v-mapa">
+    <div class="personas"><div class="ancho" id="personas" role="group" aria-label="Ver solo los pasos de una persona"></div></div>
+    <div class="ancho"><div id="lienzo"><svg id="hilo" aria-hidden="true"></svg><div id="etapas"></div></div></div>
+  </section>
+
+  <section id="v-criticas" class="vista ancho" hidden>
+    <h2>Lo que Manu no tiene que volver a decir</h2>
+    <p>Cada crítica del primer proyecto es ahora una regla. Las que se pueden medir las busca un programa en cada web; el resto las revisa un agente que no ha hecho el trabajo.</p>
+    <ol class="criticas" id="l-criticas"></ol>
+  </section>
+
+  <section id="v-equipo" class="vista ancho" hidden>
+    <h2>Qué agente hace cada cosa</h2>
+    <p>Pulsa un paso para verlo en el mapa.</p>
+    <ul class="agentes" id="l-agentes"></ul>
+  </section>
+
+  <section id="v-coste" class="vista ancho" hidden>
+    <h2>Lo que cuesta producir una web</h2>
+    <p>Créditos de Higgsfield, calculados con lo que costó cada imagen y cada clip en InSol. Se aprueban una sola vez, al validar la dirección.</p>
+    <div class="coste">
+      <div><p class="cifra" id="c-total"></p><p id="c-texto"></p></div>
+      <ul class="barras" id="l-coste"></ul>
+    </div>
+  </section>
+</main>
+
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($('datos').textContent);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const num = (n) => n.toLocaleString('es-ES');
+const CARRILES = ['manu', 'claude', 'adrian', 'cliente'];
+const pasos = D.etapas.flatMap((e) => e.pasos.map((p) => ({ ...p, etapa: e.id })));
+const critica = Object.fromEntries(D.criticas.map((c) => [c.n, c]));
+const nombre = (q) => D.quien[q].nombre;
+const cuantos = (q) => pasos.filter((p) => p.quien === q).length;
+const validaciones = pasos.filter((p) => p.tipo === 'validacion').length;
+let solo = null;
+
+$('resumen').textContent = `Son ${pasos.length} pasos. Claude hace ${cuantos('claude')}, Adrián ${cuantos('adrian')} y el cliente ${cuantos('cliente')}. Manu hace ${cuantos('manu')}, y en ${validaciones} de ellos nada sigue sin su sí: son los puntos grandes de color coral.`;
+$('tiras').innerHTML = D.etapas.map((e) => `<a href="#etapa-${e.id}">${esc(e.corto)}</a>`).join('');
+$('personas').innerHTML = CARRILES.map((q) =>
+  `<button class="persona" data-q="${q}" aria-pressed="false"><i class="${q}"></i><b>${esc(nombre(q))}</b><span>${esc(D.quien[q].papel)}</span></button>`).join('');
+
+const bloque = (titulo, cosas, clase = 'plano', pinta = esc) =>
+  cosas?.length ? `<div class="${clase}"><h3>${titulo}</h3><ul>${cosas.map((x) => `<li>${pinta(x)}</li>`).join('')}</ul></div>` : '';
+
+const detalle = (p) => `<div class="detalle" id="d-${p.id}" hidden>
+  <p class="que">${esc(p.que)}</p>
+  ${bloque('Lista de comprobación', p.lista, 'lista')}
+  ${bloque('Resultado', [p.entrega])}
+  ${bloque('Si la respuesta es no', p.si_no && [p.si_no])}
+  ${bloque('Abrir', p.enlaces, 'plano', (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`)}
+  ${bloque('Todavía falta', p.falta, 'plano falta')}
+  ${bloque('Agentes', p.agentes)}
+  ${bloque('Skills', p.skills, 'plano', (s) => `<code>/${esc(s)}</code>`)}
+  ${bloque('Herramientas', p.herramientas)}
+  ${bloque('Evita que se repita', p.criticas, 'plano', (n) => esc(critica[n].titulo))}
+</div>`;
+
+$('etapas').innerHTML = D.etapas.map((e) => `<section class="etapa" id="etapa-${e.id}">
+  <header><h2>${esc(e.nombre)}</h2><p>${esc(e.resumen)}</p></header>
+  <ol>${e.pasos.map((p) => `<li class="paso ${p.quien} ${p.tipo}" id="paso-${p.id}" data-q="${p.quien}">
+    <button class="ficha" aria-expanded="false" aria-controls="d-${p.id}">
+      <small class="quien">${esc(nombre(p.quien))}</small><b>${esc(p.titulo)}</b><small>${esc(p.entrega)}</small></button>
+    ${detalle(p)}</li>`).join('')}</ol></section>`).join('');
+
+$('l-criticas').innerHTML = D.criticas.map((c) => `<li><h3>${esc(c.titulo)}</h3><q>${esc(c.dijo)}</q><p>${esc(c.ahora)}</p>
+  <small>${c.como === 'auto' ? 'La busca el comprobador' : 'La mira un revisor'}</small></li>`).join('');
+$('l-agentes').innerHTML = Object.entries(D.agentes).map(([a, d]) => `<li><h3>${esc(a)}</h3><p>${esc(d.split(/\.\s/)[0])}.</p>
+  <small>${pasos.filter((p) => p.agentes?.includes(a)).map((p) => `<button data-ir="${p.id}">${esc(p.titulo)}</button>`).join(' · ')}</small></li>`).join('');
+
+const total = D.coste.partidas.reduce((s, x) => s + x.creditos, 0);
+$('c-total').textContent = num(total);
+$('c-texto').textContent = `créditos si todo sale a la primera. El tope por web es de ${D.coste.tope}: deja sitio para repetir algunas piezas, y pasarse se pregunta. El plan Plus trae 1.200 al mes.`;
+$('l-coste').innerHTML = [...D.coste.partidas, { que: 'Margen hasta el tope', detalle: 'para repetir piezas', creditos: D.coste.tope - total }]
+  .map((x) => `<li><div><b>${esc(x.que)}</b><span>${num(x.creditos)}</span></div><small>${esc(x.detalle)}</small><i style="width:${x.creditos / 66.5 * 100}%"></i></li>`).join('');
+
+/* Línea de la cabecera: un punto por paso, una altura por persona */
+const color = { manu: '#ff5436', claude: '#8fb0a2', adrian: '#e6ebe4', cliente: '#0e2a22' };
+const dibujaRuta = () => {
+  const w = $('ruta').clientWidth, h = $('ruta').clientHeight, movil = w < 700;
+  if (!w) return;
+  const izq = movil ? 54 : 84, pie = movil ? 8 : 40, fila = (h - pie - 26) / 3;
+  const y = (q) => 26 + CARRILES.indexOf(q) * fila, ancho = (w - izq) / D.etapas.length;
+  const puntos = [];
+  D.etapas.forEach((e, i) => e.pasos.forEach((p, k) => puntos.push({ p, x: izq + ancho * (i + (k + .5) / e.pasos.length), y: y(p.quien) })));
+  const linea = puntos.map((a, i) => {
+    if (!i) return `M${a.x} ${a.y}`;
+    const b = puntos[i - 1], m = (a.x + b.x) / 2;
+    return `C${m} ${b.y} ${m} ${a.y} ${a.x} ${a.y}`;
+  }).join('');
+  $('ruta').innerHTML = CARRILES.map((q) => `<line class="via" x1="${izq}" x2="${w}" y1="${y(q)}" y2="${y(q)}"/><text x="0" y="${y(q) + 5}">${esc(nombre(q))}</text>`).join('')
+    + `<path class="tren" d="${linea}"/>`
+    + puntos.map(({ p, x, y: v }) => {
+      const r = p.tipo === 'validacion' ? (movil ? 6 : 10) : (movil ? 2.5 : 5);
+      return `<circle cx="${x}" cy="${v}" r="${r}" fill="${color[p.quien]}" ${p.quien === 'cliente' ? `stroke="#e6ebe4" stroke-width="${movil ? 1.5 : 2}"` : ''}/>`;
+    }).join('')
+    + D.etapas.map((e, i) => `<a href="#etapa-${e.id}" aria-label="Ir a ${esc(e.nombre)}" ${movil ? 'tabindex="-1"' : ''}><rect x="${izq + ancho * i}" y="4" width="${ancho}" height="${h - 4}" rx="8"/>${movil ? '' : `<text x="${izq + ancho * (i + .5)}" y="${h - 8}" text-anchor="middle">${esc(e.corto)}</text>`}</a>`).join('');
+};
+
+/* Hilo del mapa: une las fichas visibles en orden y dibuja las vueltas atrás */
+const dibujaHilo = () => {
+  const base = $('lienzo').getBoundingClientRect();
+  if (!base.width) return;
+  const movil = matchMedia('(max-width:899px)').matches;
+  const caja = (id) => {
+    const r = $('paso-' + id).querySelector('.ficha').getBoundingClientRect();
+    return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
+  };
+  const vistos = pasos.filter((p) => !solo || p.quien === solo);
+  let d = '', extra = '', antes = null;
+  for (const p of vistos) {
+    const c = caja(p.id);
+    if (movil) {
+      const x = 8 + CARRILES.indexOf(p.quien) * 15, y = c.y + Math.min(26, c.h / 2);
+      d += antes ? (antes.x === x ? `L${x} ${y}` : `L${antes.x} ${y - 30}C${antes.x} ${y - 12} ${x} ${y - 24} ${x} ${y}`) : `M${x} ${y}`;
+      const r = p.tipo === 'validacion' ? 8 : 5.5;
+      const relleno = { manu: 'var(--coral)', claude: 'var(--hoja)', adrian: 'var(--ink)', cliente: 'var(--hoja)' }[p.quien];
+      extra += p.quien === 'cliente'
+        ? `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" style="fill:${relleno};stroke:var(--ink);stroke-width:2"/>`
+        : `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${relleno};stroke:${p.quien === 'manu' ? 'var(--coral)' : 'var(--ink)'};stroke-width:2"/>`;
+      antes = { x, y };
+      continue;
+    }
+    const x = c.x + c.w / 2;
+    if (antes) {
+      const m = c.y - 13, s = Math.sign(x - antes.x), g = 10;
+      d += `M${antes.x} ${antes.y}` + (s ? `V${m - g}Q${antes.x} ${m} ${antes.x + s * g} ${m}H${x - s * g}Q${x} ${m} ${x} ${m + g}V${c.y}` : `V${c.y}`);
+    }
+    antes = { x, y: c.y + c.h };
+    if (p.vuelve && !solo) {
+      const v = caja(p.vuelve), y1 = c.y + c.h / 2, y2 = v.y + v.h / 2, x2 = v.x + v.w, borde = x2 + 15;
+      extra += `<path class="vuelta" d="M${c.x + c.w} ${y1}H${borde - 10}Q${borde} ${y1} ${borde} ${y1 - 10}V${y2 + 10}Q${borde} ${y2} ${borde - 8} ${y2}"/><path class="punta" d="M${x2 + 1} ${y2}l8 -5v10z"/>`;
+    }
+  }
+  $('hilo').innerHTML = `<path d="${d}"/>${extra}`;
+};
+
+const filtra = (q) => {
+  solo = q;
+  document.querySelectorAll('.persona').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
+  document.querySelectorAll('.paso').forEach((li) => { li.hidden = !!q && li.dataset.q !== q; });
+  document.querySelectorAll('.etapa').forEach((e) => { e.hidden = !e.querySelector('.paso:not([hidden])'); });
+  dibujaHilo();
+};
+const abre = (id, si) => {
+  const li = $('paso-' + id), b = li.querySelector('.ficha');
+  const abrir = si ?? b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', abrir);
+  $('d-' + id).hidden = !abrir;
+  dibujaHilo();
+};
+const VISTAS = ['mapa', 'criticas', 'equipo', 'coste'];
+const ruta = () => {
+  const h = location.hash.slice(1), vista = VISTAS.includes(h) ? h : 'mapa';
+  VISTAS.forEach((v) => { $('v-' + v).hidden = v !== vista; });
+  document.querySelectorAll('nav a').forEach((a) => a.hash.slice(1) === vista ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (/^(etapa|paso)-/.test(h) && $(h)) {
+    if (solo) filtra(null);
+    if (h.startsWith('paso-')) abre(h.slice(5), true);
+    $(h).scrollIntoView();
+  }
+  dibujaHilo();
+};
+
+$('personas').addEventListener('click', (e) => {
+  const b = e.target.closest('.persona');
+  if (!b) return;
+  filtra(b.dataset.q === solo ? null : b.dataset.q);
+  $('v-mapa').scrollIntoView();
+});
+$('etapas').addEventListener('click', (e) => {
+  const b = e.target.closest('.ficha');
+  if (b) abre(b.closest('.paso').id.slice(5));
+});
+$('l-agentes').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir]');
+  if (b) location.hash = 'paso-' + b.dataset.ir;
+});
+// Pulsar dos veces la misma etapa no cambia el hash: se vuelve a llevar allí.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href^="#etapa-"]');
+  if (a && a.getAttribute('href') === location.hash) ruta();
+});
+addEventListener('hashchange', ruta);
+const vigila = new ResizeObserver(() => { dibujaRuta(); dibujaHilo(); });
+vigila.observe($('ruta')); vigila.observe($('lienzo'));
+document.fonts?.ready.then(() => { dibujaRuta(); dibujaHilo(); });
+ruta();
+}
+</script>
+</body>
+</html>

@@ -25,14 +25,14 @@ Hecho el 21 dic: 103 skills externas (SEO, GEO, blog, Three.js, Cloudflare, Elev
 
 | # | Skill | Qué haría | Estado |
 | --- | --- | --- | --- |
-| 1 | **plantilla-web-agencia** (repositorio base en Astro con escena 3D) | Web vacía con todo montado: rutas, escena 3D ligera con imagen de respaldo, presupuestador, asistente, formularios, `_headers`, `wrangler.jsonc`, datos estructurados, páginas legales con `PENDIENTE DEL CLIENTE` | **La más importante.** Se extrae de la demo de InSol cuando Manu la apruebe |
+| 1 | **plantilla-web-agencia** (repositorio base en Astro con escena 3D) | Web vacía con todo montado: rutas, escena 3D ligera con imagen de respaldo, presupuestador, asistente, formularios, `_headers`, `wrangler.jsonc`, datos estructurados, páginas legales con `PENDIENTE DEL CLIENTE` | **La más importante.** En parte: InSol está aprobada y ya salió de ella el motor de la portada (`plantillas/historia-con-scroll/`). Falta sacar el resto: presupuestador, asistente, barra del móvil, formularios y páginas legales |
 | 2 | **referencias-negocio-local** | Biblioteca de webs 3D excelentes de negocios locales (energía, clínicas, reformas, restaurantes) | Se empieza con los vídeos de referencia de Manu del hilo de InSol. 21st Sites casi solo tiene empresas de software |
 | 3 | **Remotion** (vídeo con código) | Vídeos de demo y piezas de redes renderizadas | Sin licencia en su repositorio: se instala en el ordenador con `npx skills add remotion-dev/skills` |
 | 4 | Plugins de Anthropic: `security-guidance`, `pr-review-toolkit`, `hookify`, `code-review` | Revisión de seguridad continua y hooks en lenguaje normal | En Claude Code: `/plugin install <nombre>@claude-plugins-official` |
 
 ## 3. Agentes
 
-El kit trae 19. Los cuatro añadidos el 21 dic: `experiencia-3d` (escenas Three.js con respaldo y rendimiento), `contenido` (artículos y redes del plan mensual), `video` (vídeo de 90 s de cada demo, con voz) y `administracion` (facturas, cobros, renovaciones y fin de permanencia). No se añaden colecciones de cientos de agentes: repiten lo que hay y llenan el contexto (lección de Palanca).
+El kit trae 21. El 22 dic se añadieron `presencia-digital` (ficha de Google, Maps y respuestas de los asistentes de IA) y `revisor-movil`. Los cuatro añadidos el 21 dic: `experiencia-3d` (escenas Three.js con respaldo y rendimiento), `contenido` (artículos y redes del plan mensual), `video` (vídeo de 90 s de cada demo, con voz) y `administracion` (facturas, cobros, renovaciones y fin de permanencia). No se añaden colecciones de cientos de agentes: repiten lo que hay y llenan el contexto (lección de Palanca).
 
 ## 4. Lo que tenéis que hacer vosotros
 
