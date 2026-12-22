@@ -1,0 +1,223 @@
+/* Historia de portada (motor de la agencia, extraído de la web de InSol).
+   Los colores y tipos salen de las variables de la web: defínelas en su hoja general o en el bloque de abajo.
+   La base es la versión quieta (sin JavaScript); historia.js añade .hist--live.
+   Tres encuadres: pantalla ancha, 16:9 apoyado abajo y «band» (móvil: texto arriba, imagen en una banda abajo). */
+:where(:root) {
+  --paper: #fff; --ink: #111; --ink-2: #444; --ink-3: #666; --white: #fff; --on-dark-focus: #fff;
+  --heat-ink: var(--ink); --heat-2: var(--white); --linea: var(--ink);      /* acento y línea de avance: ponlos con la marca del cliente */
+  --f-mono: ui-monospace, monospace; --t-label: .875rem;
+  --gutter: clamp(1rem, 4vw, 4rem); --maxw: 80rem; --header-h: 4.5rem; --bar-h: 0px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+.hist {
+  --studio-top: var(--paper); --studio-low: var(--paper);      /* el fondo de estudio de las fotos, para que no se vea el borde */
+  --therm-top: var(--ink); --therm-low: var(--ink);        /* y el de la vista oscura */
+  --col: min(44rem, 41vw);                           /* columna de texto: la parte limpia del encuadre */
+  --rail-h: 3.25rem;
+  position: relative; background: linear-gradient(var(--studio-top), var(--studio-low)); color: var(--ink);
+}
+
+/* ---------- Versión quieta ---------- */
+.hist-pin { position: relative; }
+.hist canvas, .hist-scan, .hist-notes, .hist-rail, .hist-hint { display: none; }
+.hist-poster { display: block; }
+.hist-poster img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.hist-ui { display: grid; gap: clamp(3rem, 7vw, 6rem); padding: 0 var(--gutter) clamp(3.5rem, 7vw, 6rem); max-width: var(--maxw); margin-inline: auto; }
+.beat--hero { margin-top: clamp(-9rem, -12vw, -2rem); position: relative; max-width: 44rem; }
+.beat--hero h1 { font-size: clamp(2.3rem, 1.1rem + 4.4vw, 4.6rem); margin: 0 0 1.1rem; }
+.beat--hero .lead { max-width: 36ch; }
+.beat-kicker, .beat-n { font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: .01em; color: var(--ink-2); margin-bottom: 1rem; }
+.beat-n b { font-weight: 500; color: var(--heat-ink); margin-right: .9em; }
+.beat .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.beat .after { max-width: 40ch; margin-top: 1rem; }
+.beat:not(.beat--hero) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; }
+.beat-still { margin: 0; grid-row: span 6; }
+.beat-still img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--x, 72%) 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-composite: intersect;
+}
+.beat h2 { font-size: clamp(1.7rem, 1.1rem + 2.1vw, 2.9rem); margin: 0 0 .9rem; }
+.beat-text { font-size: clamp(1.05rem, .98rem + .3vw, 1.2rem); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
+.beat-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.25rem; }
+.hist-caption { font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: .01em; color: var(--ink-3); padding: 0 var(--gutter) 1.5rem; max-width: var(--maxw); margin-inline: auto; }
+@media (max-width: 760px) {
+  .beat:not(.beat--hero) { grid-template-columns: minmax(0, 1fr); }
+  .beat-still { grid-row: auto; margin-bottom: .5rem; }
+  .beat--hero { margin-top: 1.5rem; }
+}
+
+/* ---------- Versión viva ---------- */
+.hist--live { height: calc(var(--len, 9) * 100vh); height: calc(var(--len, 9) * 100svh); }
+.hist--live .hist-pin { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+/* La vista oscura entra con un barrido: el fondo oscuro lo sigue (--w, de 0 a 1) para que no se note el marco. */
+.hist--live .hist-pin::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--therm-top), var(--therm-low)); clip-path: inset(0 calc((1 - var(--w, 0)) * 100%) 0 0); }
+.hist--live .hist-poster, .hist--live canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hist--live .hist-poster img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 60%; -webkit-mask-image: none; mask-image: none; }
+.hist--live canvas { display: block; visibility: hidden; }
+.hist--ready canvas { visibility: visible; }
+.hist--ready .hist-poster { visibility: hidden; }
+
+.hist--live .hist-ui { position: absolute; inset: 0; display: block; padding: 0; max-width: none; pointer-events: none; }
+.hist--live .beat-still { display: none; }
+.hist--live .beat, .hist--live .beat:not(.beat--hero) {
+  position: absolute; left: var(--gutter); top: calc(var(--header-h) + clamp(1.25rem, 8vh, 6.5rem)); width: var(--col); max-width: none; margin: 0; container-type: inline-size;
+  display: block; opacity: 0; transform: translateY(18px); transition: opacity .25s, transform .4s var(--ease-io);
+}
+.hist--live .beat.is-on { opacity: 1; transform: none; transition: opacity .55s var(--ease-out) .08s, transform .8s var(--ease-out) .08s; }
+.hist--live .beat :is(a, button) { pointer-events: auto; }
+.hist--live .beat:not(.is-on) :is(a, button) { visibility: hidden; transition: visibility 0s linear .25s; }
+.hist--live .beat--hero h1 { font-size: min(clamp(2.3rem, 1rem + 3.4vw, 4.6rem), 10vh); }
+.hist--live .beat h2 { font-size: min(clamp(1.8rem, 1rem + 2.4vw, 3.4rem), 8vh); }
+/* El titular se mide con su columna. */
+@supports (font-size: 1cqi) {
+  .hist--live .beat--hero h1 { font-size: min(10cqi, 10vh); }
+  .hist--live .beat h2 { font-size: min(8.4cqi, 8vh); }
+  .hist--live .beat .lead { font-size: clamp(1.1rem, 4.1cqi, 1.5rem); max-width: none; }
+  .hist--live .beat-text { font-size: clamp(1.02rem, 3.5cqi, 1.3rem); max-width: 34ch; }
+}
+/* Los capítulos entran por líneas: número, titular, texto, enlaces. */
+.hist--live .beat > * { opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; }
+.hist--live .beat.is-on > * { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) calc(.1s + var(--i, 0) * .07s), transform .8s var(--ease-out) calc(.1s + var(--i, 0) * .07s); }
+.hist--live .beat > :nth-child(2) { --i: 1; } .hist--live .beat > :nth-child(3) { --i: 2; } .hist--live .beat > :nth-child(4) { --i: 3; }
+.hist--live .beat > :nth-child(5) { --i: 4; } .hist--live .beat > :nth-child(6) { --i: 5; }
+
+/* Sobre la vista oscura, la letra pasa a claro. */
+.hist-pin.is-dark { color: var(--white); --focus: var(--on-dark-focus); }
+.hist-pin.is-dark :is(.beat-n, .beat-text, .beat-kicker) { color: rgba(255,255,255,.84); }
+/* El carril y el rótulo cambian marca a marca, según por dónde va el barrido. */
+.hist--live .hist-rail li { color: var(--ink); }
+.hist--live .hist-rail li.on-dark { color: var(--white); }
+.hist--live .hist-caption.on-dark { color: rgba(255,255,255,.84); }
+.hist-pin.is-dark .beat-n b { color: var(--heat-2); }
+.hist-pin.is-dark .link:hover { color: var(--heat-2); }
+
+/* Anotaciones sobre el dibujo: un punto, un hilo y una etiqueta. historia.js las coloca (--x, --y). */
+.hist--live .hist-notes { display: block; position: absolute; inset: 0; pointer-events: none; }
+.note { position: absolute; left: 0; top: 0; transform: translate(var(--x, -99px), var(--y, -99px)); opacity: 0; transition: opacity .2s; font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: .01em; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.note.is-on { opacity: 1; transition: opacity .5s var(--ease-out) calc(.45s + var(--i, 0) * .12s); }
+.note::before { content: ""; position: absolute; left: -5px; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid currentColor; }
+.note i { position: absolute; left: 0; width: 1px; height: var(--thread, 56px); background: currentColor; opacity: .55; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .2s; }
+.note[data-dir="up"] i { bottom: 6px; }
+.note[data-dir="down"] i { top: 6px; transform-origin: 50% 0; }
+.note.is-on i { transform: none; transition: transform .6s var(--ease-out) calc(.5s + var(--i, 0) * .12s); }
+.note span { position: absolute; left: -1px; padding-left: .6rem; border-left: 1px solid transparent; }
+.note[data-dir="up"] span { bottom: calc(var(--thread, 56px) + 6px); }
+.note[data-dir="down"] span { top: calc(var(--thread, 56px) + 6px); }
+.note[data-side="left"] span { left: auto; right: -1px; padding: 0 .6rem 0 0; text-align: right; }
+.note b { display: block; font-weight: 500; }
+.note em { font-style: normal; color: var(--ink-2); }
+.note + .note { --i: 1; } .note + .note + .note { --i: 2; }
+
+/* Línea del barrido oscuro */
+.hist--live .hist-scan { display: block; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--white); box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 0 24px 2px rgba(255,255,255,.5); transform: translateX(calc(var(--w, 0) * var(--pw, 100vw) - 1px)); opacity: 0; }
+.hist--live .hist-scan.is-on { opacity: 1; }
+
+/* Velo bajo el carril: el dibujo se funde con el suelo del estudio y las marcas se leen siempre. Sigue al barrido oscuro. */
+.hist--live .hist-ui::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--bar-h) + var(--rail-h) + 2.25rem); pointer-events: none;
+  background:
+    linear-gradient(to top, var(--therm-low) 58%, transparent) 0 0 / calc(var(--w, 0) * 100%) 100% no-repeat,
+    linear-gradient(to top, var(--studio-low) 58%, transparent) 100% 0 / calc((1 - var(--w, 0)) * 100%) 100% no-repeat;
+}
+
+/* Carril de capítulos: dónde estás y un salto a cada parada. Las marcas van en su punto real del recorrido (--at). */
+.hist--live .hist-rail { display: block; position: absolute; left: 0; right: 0; bottom: var(--bar-h); height: var(--rail-h); }
+.hist-rail::before, .hist-rail::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; opacity: .16; }
+.hist-rail::after { opacity: 1; height: 3px; background: var(--linea); background-size: 100vw 100%; clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
+.hist-rail ol { list-style: none; margin: 0; padding: 0; }
+.hist-rail li { position: absolute; left: calc(var(--at, 0) * 100%); bottom: 0; height: 100%; }
+.hist-rail button {
+  height: 100%; display: flex; align-items: flex-start; padding: .15rem .75rem 0 .6rem; background: none; border: 0; border-left: 1px solid currentColor;
+  font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: .01em; line-height: 1; white-space: nowrap;
+  color: inherit; opacity: .72; transition: opacity .2s;
+}
+.hist-rail button:hover, .hist-rail li.is-on button { opacity: 1; }
+.hist-rail li.is-on button { font-weight: 500; }
+.hist-rail li:first-child { left: var(--gutter); }
+.hist-rail li.is-end { left: auto; right: calc(var(--gutter) + 3.75rem); }   /* deja sitio al botón del asistente */
+.hist-rail li.is-end button { border-left: 0; border-right: 1px solid currentColor; padding: .15rem .6rem 0 .75rem; }
+.hist-rail li:first-child button { border-left: 0; padding-left: 0; }
+
+.hist--live .hist-hint { display: flex; align-items: center; gap: .7rem; position: absolute; left: var(--gutter); bottom: calc(var(--bar-h) + var(--rail-h) + 3.1rem); font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: .01em; color: var(--ink-2); transition: opacity .3s; margin: 0; }
+.hist-hint::before { content: ""; width: 1px; height: 2.1rem; background: currentColor; transform-origin: 50% 0; animation: hint 2.2s var(--ease-io) infinite; }
+.hist-hint.is-gone { opacity: 0; }
+@keyframes hint { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+.hist--live .hist-caption { position: absolute; left: var(--gutter); bottom: calc(var(--bar-h) + var(--rail-h) + 1.1rem); padding: 0; margin: 0; max-width: none; }
+
+/* Pantalla más ancha que la foto: el dibujo ocupa todo el alto, se pega a la derecha y se funde por la izquierda con el estudio. */
+@media (min-aspect-ratio: 1601/900) {
+  .hist--live canvas, .hist--live .hist-poster { inset: var(--header-h) 0 0 auto; width: auto; height: calc(100% - var(--header-h)); aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
+}
+
+/* «fit»: la pantalla es menos ancha que la foto. El dibujo ocupa el ancho, se apoya abajo y se funde por arriba con el estudio. */
+@media (max-aspect-ratio: 1600/900) {
+  .hist--live canvas, .hist--live .hist-poster { inset: auto 0 0 0; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); }
+  .hist--live .hist-poster img { object-position: 50% 50%; }
+}
+
+/* «band»: móvil y pantallas en vertical. El texto arriba, el dibujo en una banda abajo. */
+@media (max-aspect-ratio: 6/5) {
+  .hist { --col: auto; --rail-h: 2.5rem; --band-h: min(93.75vw, 43vh); }
+  @supports (height: 1svh) { .hist { --band-h: min(93.75vw, 43svh); } }
+  @media (min-width: 600px) { .hist { --band-h: min(93.75vw, 58vh); } }
+  .hist--live canvas, .hist--live .hist-poster {
+    inset: auto 0 calc(var(--bar-h) + var(--rail-h)) 0; height: var(--band-h); aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 13%, #000 90%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 13%, #000 90%, transparent 100%);
+    transition: transform .24s var(--ease-out);
+  }
+  .hist--live .hist-poster img { object-position: 78% 50%; }
+  .hist--live .beat, .hist--live .beat:not(.beat--hero) { top: calc(var(--header-h) + 1.1rem); right: var(--gutter); width: auto; container-type: normal; }
+  .hist--live .beat--hero h1 { font-size: min(clamp(2.25rem, 1rem + 6.4vw, 4rem), 7.2vh); margin-bottom: .7rem; }
+  .hist--live .beat h2 { font-size: min(clamp(1.75rem, 1rem + 4.4vw, 3rem), 6vh); margin-bottom: .6rem; }
+  .hist--live .beat .lead, .hist--live .beat-text { font-size: clamp(1.02rem, .8rem + 1vw, 1.3rem); line-height: 1.42; max-width: 40ch; }
+  .hist--live .beat-kicker, .hist--live .beat-n { margin-bottom: .6rem; }
+  .hist--live .beat .ctas { margin-top: 1rem; }
+  .hist--live .beat .after, .hist--live .beat .ctas .btn--ghost { display: none; }
+  .hist--live .beat-links { margin-top: .8rem; }
+  .hist--live .hist-notes, .hist--live .hist-hint { display: none; }
+  .hist--live .hist-ui::before { content: none; }
+  .hist--live .hist-caption { left: auto; right: var(--gutter); bottom: calc(var(--bar-h) + (var(--rail-h) - 1em) / 2); line-height: 1; }
+  @media (min-width: 761px) { .hist--live .hist-caption { right: calc(var(--gutter) + 3.75rem); } }
+  /* El carril se queda en una línea: capítulo actual a la izquierda, saltar a la derecha. */
+  .hist-rail li { left: var(--gutter); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .hist-rail li.is-on { opacity: 1; }
+  .hist-rail button { border-left: 0; padding-left: 0; align-items: center; padding-top: 0; }
+  .hist-rail li.is-end { left: var(--gutter); right: auto; }
+  .hist-rail li.is-end button { border-right: 0; padding: 0; }
+  .hist--live :is(.hist-rail, .hist-caption, canvas, .hist-poster) { transition: transform .24s var(--ease-out), opacity .3s; }
+  html.bar-away .hist--live :is(.hist-rail, .hist-caption, canvas, .hist-poster) { transform: translateY(var(--bar-h)); }
+}
+/* Móviles bajos (un iPhone SE con las barras del navegador): banda más corta y texto más prieto para que no se pisen. */
+@media (max-aspect-ratio: 6/5) and (max-height: 640px) {
+  .hist { --band-h: min(93.75vw, 37vh); }
+  @supports (height: 1svh) { .hist { --band-h: min(93.75vw, 37svh); } }
+  .hist--live .beat, .hist--live .beat:not(.beat--hero) { top: calc(var(--header-h) + .8rem); }
+  .hist--live .beat-kicker, .hist--live .beat-n { margin-bottom: .45rem; }
+  .hist--live .beat--hero h1, .hist--live .beat h2 { margin-bottom: .5rem; }
+  .hist--live .beat .lead, .hist--live .beat-text { font-size: 1rem; line-height: 1.38; }
+  .hist--live .beat .ctas { margin-top: .8rem; }
+  .hist--live .beat-links { margin-top: .6rem; }
+}
+/* Pantallas bajas: el texto se aprieta para no pisar el carril. */
+@media (max-height: 760px) {
+  .hist--live .beat .after, .hist--live .hist-hint { display: none; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 6/5) {
+  .hist--live .beat, .hist--live .beat:not(.beat--hero) { top: calc(var(--header-h) + .9rem); }
+  .hist--live .beat-kicker, .hist--live .beat-n { margin-bottom: .5rem; }
+  .hist--live .beat--hero h1, .hist--live .beat h2 { margin-bottom: .55rem; }
+  .hist--live .beat .ctas { margin-top: .9rem; }
+  .hist--live .beat-links { margin-top: .7rem; }
+  .hist--live .hist-caption { display: none; }
+}
+
+/* «Reducir movimiento»: la historia sigue al scroll, pero nada entra deslizándose ni se mueve solo. */
+@media (prefers-reduced-motion: reduce) {
+  .hist-hint::before { animation: none; }
+  .hist--live .beat, .hist--live .beat > *, .hist--live .beat.is-on, .hist--live .beat.is-on > * { transform: none; transition: opacity .2s linear; }
+  .note, .note.is-on { transition: opacity .2s linear; }
+  .note i, .note.is-on i { transform: none; transition: none; }
+  .hist--live :is(.hist-rail, .hist-caption, canvas, .hist-poster) { transition: none; }
+}

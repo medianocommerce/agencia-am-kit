@@ -21,4 +21,11 @@ Luz de día, sol a la espalda o nublado; móvil en horizontal y a la altura del 
 
 ## Tratamiento
 
-Recorte a la proporción de cada hueco, corrección de horizonte y exposición, AVIF y WebP en tres tamaños, texto alternativo que diga qué obra es y dónde. Si una foto es mala, se dice y se pide otra: no se «arregla» generando con IA.
+1. **Elegir.** Solo las buenas. Las demás se cambian por dibujos del estilo de la web.
+2. **Dos formatos y nada más**: vertical 4:5 y apaisado 5:4.
+3. **Mejorar** cada recorte con `nano_banana_3` de Higgsfield a 2K, con el recorte como única referencia: nitidez, ruido y luz. Prohibido añadir, quitar o mover nada (0,75 créditos por foto).
+4. **Comparar** cada resultado con su recorte: mismas piezas, mismos sitios, mismas lecturas y marcas. La letra pequeña que el original no resolvía no es fiable: no se publica a más tamaño. Si algo cambia, se usa el recorte sin mejorar.
+5. WebP en dos tamaños, texto alternativo que diga qué obra es y rótulo «Obra real de <cliente>».
+6. Presentarlas: filas del mismo alto, galería que se abre y visor a pantalla completa.
+
+Para la web publicada se piden los originales en alta. Una foto mala no se «arregla» inventando lo que falta.

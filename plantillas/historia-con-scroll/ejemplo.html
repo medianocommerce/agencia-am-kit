@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ejemplo de la historia con scroll</title>
+<link rel="stylesheet" href="/historia.css">
+<style>body{margin:0;font:1.0625rem/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)} :root{--paper:#f5f4ef;--ink:#1f0c49} .site-header{position:fixed;inset:0 0 auto;z-index:9;height:var(--header-h);display:flex;align-items:center;padding-inline:var(--gutter);background:var(--paper)} .debajo{padding:6rem var(--gutter)} a{color:inherit}</style>
+</head>
+<body>
+<header class="site-header"><b>[Logo del cliente] y menú, siempre arriba</b></header>
+<section class="hist" aria-label="[Qué hace el cliente, en una frase]">
+  <script type="application/json" class="hist-guion">
+{
+  "ruta": "/assets/historia",
+  "papel": "#f5f4ef",
+  "oscuro": "#1f0c49",
+  "imagenes_oscuras": ["k6"],
+  "foco": { "k0": [0.70, 0.56], "k1": [0.66, 0.56], "k2": [0.64, 0.62], "k3": [0.57, 0.55], "k6": [0.66, 0.56] },
+  "tramos": [
+    { "d": 0.25, "hold": "k0", "beat": 0 },
+    { "d": 0.70, "clip": "c01", "a": "k0", "b": "k1" },
+    { "d": 0.50, "hold": "k1", "beat": 1 },
+    { "d": 0.60, "clip": "c12", "a": "k1", "b": "k2" },
+    { "d": 0.50, "hold": "k2", "beat": 2 },
+    { "d": 0.35, "clip": "c12", "a": "k2", "b": "k1", "rev": true },
+    { "d": 0.80, "clip": null, "a": "k1", "b": "k3" },
+    { "d": 0.50, "hold": "k3", "beat": 3 },
+    { "d": 0.60, "clip": null, "a": "k3", "b": "k1" },
+    { "d": 0.50, "wipe": true, "a": "k1", "b": "k6" },
+    { "d": 0.70, "hold": "k6", "beat": 4 }
+  ]
+}
+  </script>
+  <div class="hist-pin">
+    <picture class="hist-poster"><img src="/assets/historia/k0-1920.webp" srcset="/assets/historia/k0-1280.webp 1280w, /assets/historia/k0-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="[Qué se ve]" fetchpriority="high" decoding="async"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hist-scan" aria-hidden="true"></div>
+    <div class="hist-ui">
+      <div class="beat beat--hero is-on">
+        <h1>[Qué hace y dónde, sin adornos.]</h1>
+        <p class="lead">[Una frase con la promesa que el cliente puede demostrar.]</p>
+        <div class="ctas"><a class="btn" href="#presupuesto">[La acción principal]</a></div>
+      </div>
+      <article class="beat">
+        <figure class="beat-still"><img src="/assets/historia/k1-1280.webp" width="1280" height="720" alt="[Qué se ve en esta imagen]" loading="lazy" decoding="async"></figure>
+        <p class="beat-n">Quién viene</p>
+        <h2>Titular de siete palabras o menos.</h2>
+        <p class="beat-text">[Dos frases con lo que hace el cliente, con sus palabras y sin inventar nada.]</p>
+        <p class="beat-links"><a class="link" href="/servicios/">[Ver el servicio]</a></p>
+      </article>
+      <article class="beat">
+        <figure class="beat-still"><img src="/assets/historia/k2-1280.webp" width="1280" height="720" alt="[Qué se ve en esta imagen]" loading="lazy" decoding="async"></figure>
+        <p class="beat-n">Primer servicio</p>
+        <h2>Una idea por parada.</h2>
+        <p class="beat-text">[Dos frases con lo que hace el cliente, con sus palabras y sin inventar nada.]</p>
+        <p class="beat-links"><a class="link" href="/servicios/">[Ver el servicio]</a></p>
+      </article>
+      <article class="beat">
+        <figure class="beat-still"><img src="/assets/historia/k3-1280.webp" width="1280" height="720" alt="[Qué se ve en esta imagen]" loading="lazy" decoding="async"></figure>
+        <p class="beat-n">Segundo servicio</p>
+        <h2>Lo que se ve lo explica.</h2>
+        <p class="beat-text">[Dos frases con lo que hace el cliente, con sus palabras y sin inventar nada.]</p>
+        <p class="beat-links"><a class="link" href="/servicios/">[Ver el servicio]</a></p>
+      </article>
+      <article class="beat">
+        <figure class="beat-still"><img src="/assets/historia/k6-1280.webp" width="1280" height="720" alt="[Qué se ve en esta imagen]" loading="lazy" decoding="async"></figure>
+        <p class="beat-n">Y después</p>
+        <h2>El cierre pide una sola cosa.</h2>
+        <p class="beat-text">[Dos frases con lo que hace el cliente, con sus palabras y sin inventar nada.]</p>
+        <p class="beat-links"><a class="link" href="/servicios/">[Ver el servicio]</a></p>
+      </article>
+    </div>
+    <!-- data-u y data-v: punto de la imagen que señala la nota, de 0 a 1. data-len: largo del hilo. -->
+    <div class="hist-notes" aria-hidden="true">
+      <p class="note" data-beat="2" data-u=".60" data-v=".535" data-dir="up" data-len=".07"><i></i><span><b>[Pieza]</b><em>[Para qué sirve]</em></span></p>
+    </div>
+    <nav class="hist-rail" aria-label="Capítulos de la historia"><ol>
+        <li class="is-on"><button type="button" aria-current="step">Inicio</button></li>
+        <li><button type="button">Quién viene</button></li>
+        <li><button type="button">Primer servicio</button></li>
+        <li><button type="button">Segundo servicio</button></li>
+        <li class=is-end><button type="button">Y después</button></li>
+    </ol></nav>
+    <p class="hist-hint" aria-hidden="true">[Baja y míralo por dentro]</p>
+    <p class="hist-caption">Dibujo ilustrativo</p>
+  </div>
+</section>
+<main class="debajo"><h2>Debajo de la historia va toda la información, con el mismo lenguaje visual.</h2></main>
+<script src="/historia.js" defer></script>
+</body>
+</html>
