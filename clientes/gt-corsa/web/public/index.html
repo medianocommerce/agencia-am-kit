@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>GT Corsa: Let passion drive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Maqueta de portada para GT Corsa, alquiler de coches de lujo en España.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/sala.webp" as="image">
+<link rel="stylesheet" href="assets/css/web.css">
+</head>
+<body>
+<a class="salta" href="#flota">Ir a la flota</a>
+
+<header id="cab">
+  <a class="logo" href="#salon" aria-label="GT Corsa, inicio"><svg viewBox="0 0 247 14" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#flota">Flota</a><a href="#servicios">Servicios</a><a href="#destinos">Destinos</a><a href="#meses">Por meses</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="tel" href="tel:+34663203293">+34 663 20 32 93</a>
+  <button id="abre" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><i></i><i></i></button>
+</header>
+
+<main id="lienzo">
+<svg id="traza" aria-hidden="true"><path class="halo"/><path class="via"/><circle r="5"/></svg>
+
+<!-- EL SALÓN -->
+<section id="salon" aria-label="El salón de GT Corsa">
+  <div class="fijo">
+    <div class="escena" id="escena">
+      <img class="sala" src="assets/img/sala.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      <h1 class="muro lema" id="lema"><span>Let passion</span><span>drive.</span></h1>
+      <div class="muros" id="muros" aria-hidden="true"></div>
+      <div class="coches" id="coches"></div>
+      <div class="telon" aria-hidden="true"></div>
+    </div>
+    <div class="sombra" aria-hidden="true"></div>
+
+    <div class="entrada" id="entrada">
+      <p>Siente la libertad al volante con nuestra flota de marcas premium y recibe el coche en tu ubicación preferida.</p>
+      <div class="bots"><button class="boton lleno" data-ir="1">Entrar en el salón</button><a class="boton" href="#flota">Ver los 30 coches</a></div>
+    </div>
+
+    <div class="ficha" id="ficha" aria-live="polite">
+      <div class="quien"><p class="apodo"></p><p class="nombre"></p><p class="frase"></p></div>
+      <dl></dl>
+      <div class="pide"><p class="precio"></p><button class="boton lleno" id="reservar">Reservar</button></div>
+    </div>
+
+    <button class="paso izq" data-paso="-1" aria-label="Coche anterior"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button class="paso der" data-paso="1" aria-label="Coche siguiente"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <p class="gira" id="gira">Arrastra el coche para girarlo</p>
+    <div class="rail" id="rail" role="group" aria-label="Coches del salón"></div>
+  </div>
+</section>
+
+<!-- BUSCADOR -->
+<section id="flota" class="claro">
+  <i class="t" style="left:50%;top:0"></i><i class="t" style="left:98%;top:clamp(84px,10vw,170px)"></i>
+  <div class="ancho">
+    <h2>Treinta llaves.<br>Elige la tuya.</h2>
+    <form id="busca" onsubmit="return false">
+      <div class="marcas" id="marcas" role="group" aria-label="Marca"></div>
+      <div class="filtros">
+        <fieldset><legend>Qué te pide el cuerpo</legend><div class="tipos" id="tipos"></div></fieldset>
+        <label class="tope"><span>Hasta <b id="topev"></b> al día</span><input type="range" id="tope" min="400" max="1900" step="50" value="1900"></label>
+        <label class="orden"><span>Ordenar</span><select id="orden"><option value="0">Los más buscados</option><option value="1">Precio, de menos a más</option><option value="2">Precio, de más a menos</option></select></label>
+      </div>
+    </form>
+    <p id="cuenta" aria-live="polite"></p>
+    <ul id="lista"></ul>
+    <button class="boton oscuro" id="mas">Ver toda la flota</button>
+  </div>
+  <i class="t" style="left:98%;top:calc(100% - clamp(84px,10vw,170px))"></i><i class="t" style="left:50%;top:100%"></i>
+</section>
+
+<!-- EL TÚNEL -->
+<section id="tunel" aria-label="Cómo se alquila">
+  <div class="fijo">
+    <canvas id="film" role="img" aria-label="El Ferrari Roma se aleja por un túnel de celosía blanca y deja una estela roja"></canvas>
+    <div class="sombra"></div>
+    <div class="actos">
+      <div><h2>Selecciona tu coche</h2><p>Échale un vistazo a nuestra flota y selecciona el coche de lujo que más te guste.</p></div>
+      <div><h2>Detalla tu reserva</h2><p>Cuéntanos todos los detalles: ubicación, número de días, planes, rutas.</p></div>
+      <div><h2>Disfruta al volante</h2><p>Una vez acordado el pago, entregamos el coche en el lugar y día seleccionados.</p></div>
+      <div class="cita"><h2>Conducir es una ciencia, pero conducir con pasión es un arte.</h2></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <i class="t" style="left:50%;top:0"></i><i class="t" style="left:2%;top:clamp(84px,10vw,170px)"></i>
+  <div class="ancho dos">
+    <div>
+      <h2>Tú pones el plan.<br>Nosotros, el coche.</h2>
+      <div id="serv"></div>
+    </div>
+    <div class="lamina" id="lamina" aria-hidden="true"></div>
+  </div>
+  <i class="t" style="left:2%;top:calc(100% - clamp(84px,10vw,170px))"></i><i class="t" style="left:52%;top:100%"></i>
+</section>
+
+<!-- DESTINOS -->
+<section id="destinos" class="claro">
+  <i class="t" style="left:52%;top:0"></i><i class="t" style="left:98%;top:clamp(84px,10vw,170px)"></i>
+  <div class="ancho dos">
+    <div>
+      <h2>Tú dices dónde.<br>El coche va solo.</h2>
+      <p class="nota">Bueno, lo llevamos nosotros. Hasta la puerta de tu casa, el hotel o la terminal, en cualquier punto de España y Portugal.</p>
+      <div id="ciudades" role="group" aria-label="Destinos"></div>
+      <p id="cinfo" aria-live="polite"></p>
+    </div>
+    <svg id="mapa" viewBox="-10 0 590 460" role="img" aria-label="Mapa de España y Portugal con las rutas desde Madrid"></svg>
+  </div>
+  <i class="t" style="left:98%;top:calc(100% - clamp(84px,10vw,170px))"></i><i class="t" style="left:50%;top:100%"></i>
+</section>
+
+<!-- MESES -->
+<section id="meses">
+  <div class="ancho">
+    <h2>Quédatelo<br>unos meses.</h2>
+    <p>Sin comprarlo. Para empresas, directivos o quien quiere conocer bien un coche antes de decidirse.</p>
+    <p class="cifra">Desde 3.500 € al mes</p>
+    <button class="boton blanco" data-mes>Pedir larga duración</button>
+  </div>
+  <img src="assets/img/huracan-solo.webp" alt="Lamborghini Huracán EVO negro" width="1160" height="480" loading="lazy">
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <i class="t" style="left:50%;top:0"></i><i class="t" style="left:97.8%;top:clamp(84px,10vw,170px)"></i>
+  <div class="ancho dos">
+    <div>
+      <h2>Let’s talk<br>about drive.</h2>
+      <p>Cuéntanos qué viaje tienes en la cabeza y te proponemos el coche. Soporte 24/7.</p>
+      <a class="numero" href="tel:+34663203293">+34 663 20 32 93</a>
+    </div>
+    <form id="habla">
+      <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Tu email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Cuéntanos qué necesitas<textarea name="mensaje" rows="3" required></textarea></label>
+      <button class="boton lleno">Enviar</button>
+      <p role="status"></p>
+    </form>
+  </div>
+  <footer>
+    <i class="t" style="left:97.8%;top:0"></i><i class="t fin" style="left:4%;top:0"></i>
+    <svg class="gigante" viewBox="0 0 247 14" role="img" aria-label="GT Corsa"><use href="#logo"/></svg>
+    <div class="pie">
+      <p>Despertamos la libertad al volante con la mayor flota propia de vehículos premium de España.</p>
+      <p>Aviso legal, privacidad, cookies y términos: <strong>PENDIENTE DEL CLIENTE</strong>. Se enlazarán los que ya tiene en su web.</p>
+      <p>Maqueta. Precios y fichas tomados de gtcorsa.com en diciembre de 2026. Los coches del salón son recreaciones; los de la lista, fotos de su web.</p>
+    </div>
+  </footer>
+</section>
+</main>
+
+<!-- EL DESVELADO -->
+<dialog id="caja" aria-label="Reserva">
+  <div class="escena">
+    <img class="sala" src="assets/img/sala.webp" alt="" width="1920" height="1080">
+    <p class="muro" id="cmuro"></p>
+    <div class="coches"><canvas id="cv" width="1400" height="506"></canvas><img id="cimg" alt=""></div>
+    <div class="telon"></div>
+  </div>
+  <figure id="cfoto"><img alt=""><figcaption>En la maqueta, cinco coches tienen escena propia. Este entraría igual en el salón.</figcaption></figure>
+  <svg class="marca" viewBox="0 0 247 14" aria-hidden="true"><use href="#logo"/></svg>
+  <p class="espera" id="espera"><b>Tu coche está listo.</b><span>Tira de la seda</span></p>
+  <div class="vistas" id="vistas" role="group" aria-label="Ver el coche desde"><button data-f="0">Tres cuartos</button><button data-f="8">Frontal</button><button data-f="22">Perfil</button><button data-f="36">Trasera</button><button data-tapa>Volver a taparlo</button></div>
+  <aside id="panel">
+    <h2 id="cnom"></h2><p id="cfra"></p>
+    <dl id="cdat"></dl>
+    <form id="cform" onsubmit="return false">
+      <label for="cciu">Entrega en</label>
+      <select id="cciu"><option>Madrid</option><option>Marbella</option><option>Ibiza</option><option>Valencia</option><option>Barcelona</option><option>Otro punto de España o Portugal</option></select>
+      <span id="ldias">Días</span>
+      <div class="dias" role="group" aria-labelledby="ldias"><button type="button" data-d="-1" aria-label="Un día menos">−</button><output id="cdias">1</output><button type="button" data-d="1" aria-label="Un día más">+</button></div>
+      <p class="min" id="cmin"></p>
+      <p class="total"><span>Desde</span><b id="ctot"></b></p>
+      <p class="chico" id="ccond"></p>
+      <button class="boton lleno" id="cwa">Pedirlo por WhatsApp</button>
+      <p class="chico" id="cmsg" role="status"></p>
+    </form>
+  </aside>
+  <button id="cierra" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 247 14"><path d="M0 0H25V4H22V2H0ZM0 6H2V12H22V8H14V6H25V14H0ZM33 0H43V2H33ZM45 0H60V2H47V14H45ZM85 0H110V2H85ZM85 6H87V12H110V14H85ZM119 0H144V14H119ZM121 2V12H142V2ZM153 0H178V8H172L178 14H175L169 8H156V14H153V6H176V2H153ZM187 0H211V2H187ZM187 6H211V14H187V12H209V8H187ZM221 0H246V2H221ZM221 6H246V14H244V8H223V14H221Z" fill="currentColor" fill-rule="evenodd"/></symbol></svg>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/web.js"></script>
+</body>
+</html>
