@@ -1,0 +1,1457 @@
+{
+ "version": "23 dic 2026",
+ "quien": {
+  "manu": {
+   "nombre": "Manu",
+   "papel": "Valida, graba y da el sí a lo que sale"
+  },
+  "adrian": {
+   "nombre": "Adrián",
+   "papel": "Habla con el cliente y cierra"
+  },
+  "claude": {
+   "nombre": "Claude",
+   "papel": "Investiga, diseña, construye y revisa"
+  },
+  "cliente": {
+   "nombre": "Cliente",
+   "papel": "Decide y trae lo que solo él tiene"
+  }
+ },
+ "etapas": [
+  {
+   "id": "captar",
+   "nombre": "Encontrar clientes",
+   "corto": "Captar",
+   "resumen": "Cada semana, una lista corta de negocios a los que sí les compensa.",
+   "pasos": [
+    {
+     "id": "lista",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Buscar negocios candidatos",
+     "que": "Saca negocios de un sector y una zona, mira su web y los ordena por lo que pueden ganar con una nueva.",
+     "entrega": "Lista de la semana con el motivo de cada uno",
+     "agentes": [
+      "prospector"
+     ],
+     "skills": [
+      "prospectar-negocios",
+      "capturar-web-actual"
+     ],
+     "herramientas": [
+      "Google Places (falta la clave)"
+     ],
+     "lista": [
+      "Sociedad o autónomo, anotado",
+      "Un fallo medido de su web por negocio",
+      "Ningún dato que no sea público"
+     ],
+     "falta": [
+      "La clave de Google Places. Hasta entonces la lista se hace a mano, con búsquedas."
+     ]
+    },
+    {
+     "id": "elegir",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Elegir a quién llamar",
+     "que": "Tacha los que no encajan y ordena el resto. Nadie recibe nada sin pasar por aquí.",
+     "entrega": "Lista final de llamadas"
+    },
+    {
+     "id": "llamada",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Llamar y preguntar",
+     "que": "Qué vende más, qué le falla de su web, qué le gustaría que hiciera y por dónde prefiere que le escribas. Ofrece enseñarle cómo quedaría.",
+     "entrega": "Resumen de la llamada en el chat del proyecto",
+     "lista": [
+      "Qué pidió, con sus palabras",
+      "Canal que prefiere: correo o WhatsApp",
+      "Quién decide",
+      "Fecha para volver a hablar",
+      "Antes de llamar: número 400 y reglas del plan de negocio"
+     ]
+    },
+    {
+     "id": "interes",
+     "quien": "cliente",
+     "tipo": "paso",
+     "titulo": "Dice que quiere verla",
+     "que": "La web de muestra completa solo se hace si el cliente ha dicho que quiere verla. A los demás se les deja apuntados.",
+     "lista": [
+      "Acepta recibirla y dice por qué canal"
+     ],
+     "entrega": "Un sí a ver la muestra"
+    }
+   ]
+  },
+  {
+   "id": "arranque",
+   "nombre": "Arrancar el proyecto",
+   "corto": "Arrancar",
+   "resumen": "Lo único que Claude no puede hacer bien solo: ver la web actual entera y saber qué te gusta.",
+   "pasos": [
+    {
+     "id": "grabar",
+     "quien": "manu",
+     "tipo": "paso",
+     "titulo": "Grabar su web en vídeo",
+     "que": "Graba la pantalla recorriendo la web actual del cliente entera y súbela al chat. Es la única forma de no dejarnos nada: menús, páginas interiores y lo que se mueve.",
+     "entrega": "Vídeo en el chat del proyecto",
+     "lista": [
+      "Portada de arriba abajo, despacio",
+      "Cada opción del menú y cada servicio",
+      "Formularios y calculadoras, abiertos y sin enviar",
+      "Galerías, ventanas y desplegables, abiertos",
+      "La portada y el menú también desde el móvil"
+     ],
+     "criticas": [
+      23
+     ]
+    },
+    {
+     "id": "gustos",
+     "quien": "manu",
+     "tipo": "paso",
+     "titulo": "Mandar referencias",
+     "que": "Dos o tres webs o vídeos que te gusten para este negocio, y lo que no quieres ver. Si no mandas nada, Claude las busca y te las enseña en la primera validación.",
+     "entrega": "Enlaces o capturas en el chat",
+     "criticas": [
+      1
+     ]
+    },
+    {
+     "id": "ficha",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Abrir la ficha del cliente",
+     "que": "Crea la carpeta, el registro de avance y la lista de lo que tendrá que aportar el cliente. Avisa a los dos de que ha empezado.",
+     "entrega": "clientes/<cliente>/ con progreso.md y pendientes.md",
+     "skills": [
+      "proceso-web",
+      "pendientes-del-cliente"
+     ],
+     "criticas": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "investigar",
+   "nombre": "Investigar y decidir el mensaje",
+   "corto": "Investigar",
+   "resumen": "Nada se diseña hasta saber qué hace el negocio, qué dicen sus clientes y qué va a decir la web.",
+   "pasos": [
+    {
+     "id": "investigacion",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Leer su web y su negocio",
+     "que": "Pasa tu vídeo a láminas, copia los textos y fotos de cada página, y reúne reseñas, redes, directorios y competidores. Todo con su fuente.",
+     "entrega": "investigacion/: dossier, fuentes, inventario de páginas, reseñas",
+     "agentes": [
+      "investigacion"
+     ],
+     "skills": [
+      "leer-grabacion-web",
+      "investigar-negocio",
+      "capturar-web-actual",
+      "customer-research",
+      "competitor-profiling"
+     ],
+     "herramientas": [
+      "leer-grabacion.py"
+     ],
+     "lista": [
+      "Cada página del vídeo está en el inventario",
+      "Las frases propias del negocio, copiadas tal cual",
+      "Reseñas exactas, con autor y fecha",
+      "Lo que falta, en pendientes.md"
+     ],
+     "criticas": [
+      12,
+      23
+     ]
+    },
+    {
+     "id": "presencia",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Mirar Google, Maps y ChatGPT",
+     "que": "Comprueba si el negocio sale en Google, en Maps y en las respuestas de los asistentes de IA, y convierte cada hueco en un servicio que se le puede ofrecer.",
+     "entrega": "investigacion/presencia.md, con los servicios extra y su prueba",
+     "agentes": [
+      "presencia-digital"
+     ],
+     "skills": [
+      "auditar-presencia",
+      "geo-audit",
+      "seo-local",
+      "seo-maps",
+      "ai-seo"
+     ],
+     "lista": [
+      "Ficha de Google: existe, completa, reclamada",
+      "Cinco búsquedas reales de su zona, con captura",
+      "Cinco preguntas a asistentes de IA, con respuesta",
+      "Tres a cinco servicios extra, ordenados por valor"
+     ],
+     "criticas": [
+      24
+     ]
+    },
+    {
+     "id": "estrategia",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Decidir qué cuenta la web",
+     "que": "A quién le habla, sus diez dudas, qué promete sin exagerar, qué pruebas tiene, qué páginas lleva y qué se le pide al visitante.",
+     "entrega": "estrategia.md",
+     "agentes": [
+      "estrategia"
+     ],
+     "skills": [
+      "consejo-de-fundadores",
+      "offers",
+      "cro",
+      "marketing-psychology",
+      "site-architecture"
+     ],
+     "lista": [
+      "Una sola acción principal",
+      "Las palabras del cliente, no las nuestras",
+      "Cada página de la web actual tiene sitio en la nueva"
+     ],
+     "criticas": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "direccion",
+   "nombre": "Elegir el estilo",
+   "corto": "Estilo",
+   "resumen": "El sitio barato para equivocarse. En InSol hicimos tres estilos enteros; aquí se decide con tres imágenes.",
+   "pasos": [
+    {
+     "id": "concepto",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Inventar el concepto",
+     "que": "Qué objeto del oficio protagoniza toda la web, en qué se va transformando, qué toca el visitante y con qué técnica se hace. Tres conceptos distintos, puntuados, y uno elegido.",
+     "entrega": "direccion/concepto.md",
+     "agentes": [
+      "experiencia-3d",
+      "direccion-de-arte"
+     ],
+     "skills": [
+      "idear-concepto",
+      "blender-higgsfield"
+     ],
+     "herramientas": [
+      "Sin créditos"
+     ],
+     "lista": [
+      "El protagonista llega hasta la última pantalla",
+      "Sin textos se entiende a qué se dedica",
+      "Hay algo que el cliente final quiere tocar",
+      "Trece puntos o más de dieciséis",
+      "No repite el concepto de otra web nuestra"
+     ],
+     "criticas": [
+      1,
+      27
+     ]
+    },
+    {
+     "id": "lamina",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Hacer la prueba de estilo",
+     "que": "Una propuesta defendida, no tres para elegir: idea visual en una frase, cómo sube la marca del cliente, tipografía gratuita, colores con un solo acento y tres imágenes de muestra. Se ve ya en ordenador y en móvil.",
+     "entrega": "direccion/: lámina de estilo y direccion.md",
+     "agentes": [
+      "direccion-de-arte",
+      "marca-movimiento"
+     ],
+     "skills": [
+      "prueba-de-estilo",
+      "frontend-design",
+      "impeccable",
+      "design-taste-frontend",
+      "hallmark",
+      "audit-ai-design-slop"
+     ],
+     "herramientas": [
+      "Higgsfield: unos 3 créditos",
+      "21st.dev para referencias"
+     ],
+     "lista": [
+      "No parece foto de IA, plastilina ni diapositiva",
+      "La letra tiene carácter y es gratuita",
+      "Se reconoce la marca del cliente sin leer el nombre",
+      "Un solo color para las acciones",
+      "No se parece a la web del cliente anterior"
+     ],
+     "criticas": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "v1",
+     "quien": "manu",
+     "tipo": "validacion",
+     "titulo": "Validar la dirección",
+     "que": "Miras la lámina, el mensaje en cinco líneas y los créditos que se van a gastar. Un sí abre todo lo demás.",
+     "entrega": "Sí, o qué cambiar",
+     "lista": [
+      "¿Es este negocio y no otro?",
+      "¿Te gusta la letra?",
+      "¿Te gusta el estilo del dibujo?",
+      "¿El mensaje es lo que venderías tú?",
+      "¿De acuerdo con los créditos?"
+     ],
+     "si_no": "Vuelve a la prueba de estilo. Cuesta unos 3 créditos, no 60.",
+     "vuelve": "lamina"
+    }
+   ]
+  },
+  {
+   "id": "portada",
+   "nombre": "Construir la portada",
+   "corto": "Portada",
+   "resumen": "La historia que avanza con el scroll. Primero en imágenes fijas, después en movimiento.",
+   "pasos": [
+    {
+     "id": "guion",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Escribir el guion",
+     "que": "De cinco a siete paradas, una idea por parada: quién es, qué hace, cómo lo hace y qué pasa después. Con el texto y lo que se ve en cada una.",
+     "entrega": "historia/guion.md y guion.json",
+     "agentes": [
+      "experiencia-3d",
+      "textos"
+     ],
+     "skills": [
+      "historia-con-scroll",
+      "copywriting",
+      "unslop"
+     ],
+     "lista": [
+      "Cada servicio importante tiene su parada",
+      "Titulares de siete palabras o menos",
+      "Se entiende solo con las imágenes"
+     ],
+     "criticas": [
+      1
+     ]
+    },
+    {
+     "id": "fijas",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Montarla en imágenes fijas",
+     "que": "Genera las imágenes clave, todas a partir de la primera, y monta la portada de verdad, con logo y menú fijos, en ordenador y en móvil. Aún sin los clips, que son lo caro.",
+     "entrega": "Enlace privado con la portada navegable",
+     "agentes": [
+      "marca-movimiento",
+      "interfaz"
+     ],
+     "skills": [
+      "historia-con-scroll",
+      "emil-mobile-native"
+     ],
+     "herramientas": [
+      "Higgsfield: unos 5 créditos",
+      "fotogramas.py"
+     ],
+     "lista": [
+      "El objeto es el mismo en todas las imágenes",
+      "Texto y dibujo no se pisan en ningún ancho",
+      "Logo y menú, siempre visibles"
+     ],
+     "criticas": [
+      1,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "v2",
+     "quien": "manu",
+     "tipo": "validacion",
+     "titulo": "Validar la portada en fijo",
+     "que": "La recorres en tu móvil y en tu ordenador. Todavía no se mueve entre paradas: miras si la historia se entiende y si el estilo aguanta.",
+     "entrega": "Sí, o qué parada cambiar",
+     "lista": [
+      "¿Se entiende qué hace la empresa sin leer?",
+      "¿Sobra o falta alguna parada?",
+      "¿Se ve bien en tu móvil?"
+     ],
+     "si_no": "Se rehace la imagen de esa parada. Menos de 1 crédito cada una.",
+     "vuelve": "fijas"
+    },
+    {
+     "id": "clips",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Darle movimiento",
+     "que": "Genera los clips entre paradas y los une al scroll. La historia funciona también en móviles lentos y con las animaciones del sistema apagadas.",
+     "entrega": "Portada terminada",
+     "agentes": [
+      "experiencia-3d",
+      "marca-movimiento"
+     ],
+     "skills": [
+      "historia-con-scroll",
+      "emil-choreograph",
+      "emil-animation-performance",
+      "optimize-web-animations"
+     ],
+     "herramientas": [
+      "Higgsfield: unos 53 créditos",
+      "fotogramas.py"
+     ],
+     "lista": [
+      "Sin saltos entre paradas",
+      "Fluida en móvil",
+      "Con «reducir movimiento» sigue contando la historia"
+     ],
+     "criticas": [
+      1,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "nombre": "Construir el resto de la web",
+   "corto": "Web",
+   "resumen": "La portada pone el listón y ninguna página puede bajar de ahí.",
+   "pasos": [
+    {
+     "id": "textos",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Escribir los textos",
+     "que": "Todas las páginas con la voz del negocio y sus frases de siempre. Nada inventado y nada de frases que valgan para cualquiera.",
+     "entrega": "textos/, un archivo por página",
+     "agentes": [
+      "textos"
+     ],
+     "skills": [
+      "copywriting",
+      "copy-editing",
+      "unslop",
+      "seo-local-es"
+     ],
+     "lista": [
+      "Cada dato tiene fuente",
+      "Los lemas del cliente aparecen con gusto",
+      "Botones que dicen qué pasa después"
+     ],
+     "criticas": [
+      4,
+      12
+     ]
+    },
+    {
+     "id": "paginas",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Montar las páginas interiores",
+     "que": "Mismo papel, misma línea y mismo lenguaje hasta el pie. Cada servicio lleva su propio dibujo animado y cada sección tiene una forma distinta.",
+     "entrega": "Web navegable completa",
+     "agentes": [
+      "interfaz",
+      "marca-movimiento"
+     ],
+     "skills": [
+      "mockup-cliente",
+      "impeccable",
+      "design-taste-frontend",
+      "hallmark",
+      "emil-animate",
+      "emil-fix-layout-shift"
+     ],
+     "herramientas": [
+      "Higgsfield: unos 67 créditos con siete servicios",
+      "trazos.py",
+      "21st.dev"
+     ],
+     "lista": [
+      "Tapa el logo: se sigue sabiendo de quién es",
+      "Hay profundidad después de la portada",
+      "Un dibujo por servicio",
+      "Cada efecto del ordenador tiene su versión en el móvil"
+     ],
+     "criticas": [
+      7,
+      9,
+      10,
+      11,
+      18
+     ]
+    },
+    {
+     "id": "fotos",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Preparar sus fotos",
+     "que": "Solo las buenas, en dos formatos fijos y mejoradas sin añadir ni quitar nada. Las malas se cambian por dibujos.",
+     "entrega": "Galería con «Obra real de…»",
+     "agentes": [
+      "marca-movimiento"
+     ],
+     "skills": [
+      "fotografia-cliente"
+     ],
+     "herramientas": [
+      "Higgsfield: 0,75 créditos por foto"
+     ],
+     "lista": [
+      "Cada foto, comparada con su original",
+      "Vertical 4:5 o apaisada 5:4",
+      "Ninguna imagen generada se hace pasar por un trabajo real"
+     ],
+     "criticas": [
+      6
+     ]
+    },
+    {
+     "id": "precio",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Hacer la herramienta de precio",
+     "que": "Tarjetas con dibujo, varios servicios a la vez, reguladores cómodos y un resguardo que suma. Siempre como precio orientativo.",
+     "entrega": "Presupuestador funcionando",
+     "agentes": [
+      "desarrollo",
+      "interfaz"
+     ],
+     "skills": [
+      "presupuestador-instantaneo",
+      "emil-gestures",
+      "cro"
+     ],
+     "lista": [
+      "Se pueden elegir varios servicios",
+      "Cabe entera en el móvil",
+      "Da gusto usarla",
+      "Pone «orientativo» junto al precio"
+     ],
+     "criticas": [
+      16,
+      17,
+      22
+     ]
+    },
+    {
+     "id": "asistente",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Conectar el asistente",
+     "que": "Contesta solo con lo que sabe del negocio, dice que es automático y pasa a una persona cuando no sabe. En la muestra lleva respuestas preparadas.",
+     "entrega": "Asistente en modo demostración",
+     "agentes": [
+      "desarrollo"
+     ],
+     "skills": [
+      "asistente-ia-web",
+      "claude-api"
+     ],
+     "lista": [
+      "Con el teclado del móvil abierto se ve lo que escribes",
+      "No tapa botones",
+      "No promete precios ni plazos"
+     ],
+     "criticas": [
+      14
+     ]
+    },
+    {
+     "id": "buscadores",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Prepararla para Google y ChatGPT",
+     "que": "Una página por servicio, títulos, datos que leen los buscadores, respuestas claras que un asistente de IA pueda citar y redirecciones desde la web antigua.",
+     "entrega": "informes/seo-<fecha>.md",
+     "agentes": [
+      "seo-local"
+     ],
+     "skills": [
+      "seo-local-es",
+      "seo-technical",
+      "seo-schema",
+      "geo-llmstxt",
+      "geo-citability",
+      "ai-seo"
+     ],
+     "lista": [
+      "Cada dirección antigua lleva a una nueva",
+      "Datos estructurados válidos",
+      "La respuesta va en las dos primeras frases"
+     ],
+     "criticas": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "revisar",
+   "nombre": "Revisar antes de enseñártela",
+   "corto": "Revisar",
+   "resumen": "Quien revisa nunca es quien lo hizo. Hasta que esto no sale limpio, no te llega.",
+   "pasos": [
+    {
+     "id": "comprobar",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Pasar los comprobadores",
+     "que": "Dos programas recorren todas las páginas en ordenador y móvil buscando lo que ya criticaste una vez.",
+     "entrega": "FALLOS: 0 en los dos",
+     "agentes": [
+      "calidad"
+     ],
+     "skills": [
+      "revision-antes-de-manu",
+      "playwright-cli",
+      "wq-web-quality-audit",
+      "accessibility-scan"
+     ],
+     "herramientas": [
+      "qa-criticas.py",
+      "qa-maquetacion.py"
+     ],
+     "lista": [
+      "Nada se sale de la pantalla de 320 a 1920 px",
+      "Nada se ve en el ordenador y falta en el móvil",
+      "Sin frases de plantilla",
+      "Sin errores"
+     ],
+     "criticas": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "movil",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Revisarla solo en el móvil",
+     "que": "Un revisor que no abre el ordenador: barra de abajo, teclado, dedo, gestos y cada página de arriba abajo.",
+     "entrega": "informes/movil-<fecha>.md",
+     "agentes": [
+      "revisor-movil"
+     ],
+     "skills": [
+      "emil-mobile-native",
+      "emil-break-ui",
+      "emil-interrupt-ui"
+     ],
+     "lista": [
+      "Los botones de abajo parecen de una app de hoy",
+      "Todo se alcanza con el pulgar",
+      "Cada dibujo y cada efecto están"
+     ],
+     "criticas": [
+      13,
+      14,
+      15,
+      16,
+      18
+     ]
+    },
+    {
+     "id": "gusto",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Criticar el diseño",
+     "que": "Nota de 1 a 10 en idea, letra, composición, color, imagen, movimiento y texto, y repaso de tus críticas una a una. Menos de 8 en algo, se devuelve.",
+     "entrega": "informes/direccion-de-arte-<fecha>.md",
+     "agentes": [
+      "direccion-de-arte"
+     ],
+     "skills": [
+      "impeccable",
+      "audit-ai-design-slop",
+      "unslop",
+      "emil-emil-design-eng"
+     ],
+     "lista": [
+      "Al lado de la web de InSol no pierde",
+      "Ninguna de tus 27 críticas se repite"
+     ],
+     "criticas": [
+      2,
+      4,
+      5,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "frontera",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Revisar lo legal y la seguridad",
+     "que": "Ningún texto legal redactado por nosotros, ningún dato inventado, ninguna promesa, ninguna clave a la vista.",
+     "entrega": "Dos informes en verde",
+     "agentes": [
+      "revisor-frontera",
+      "revisor-seguridad"
+     ],
+     "skills": [
+      "pendientes-del-cliente",
+      "security-review"
+     ],
+     "lista": [
+      "Los huecos legales dicen «Pendiente del cliente»",
+      "Los precios dicen «orientativo»"
+     ]
+    },
+    {
+     "id": "corregir",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Corregir",
+     "que": "Arregla quien lo hizo y vuelve a mirar quien lo devolvió. Como mucho dos rondas; si no llega, se replantea la idea y se te avisa.",
+     "entrega": "Todos los informes cerrados",
+     "agentes": [
+      "interfaz",
+      "desarrollo"
+     ],
+     "skills": [
+      "verification-before-completion"
+     ]
+    },
+    {
+     "id": "v3",
+     "quien": "manu",
+     "tipo": "validacion",
+     "titulo": "Validar la web entera",
+     "que": "Te llega el enlace, lo que se comprobó y lo que quedó dudoso. La usas como un cliente: en tu móvil, pidiendo precio y preguntando al asistente.",
+     "entrega": "Sí, o una lista de cambios",
+     "lista": [
+      "Recórrela entera en tu móvil",
+      "Pide un precio de principio a fin",
+      "Escribe al asistente",
+      "Entra en dos servicios al azar"
+     ],
+     "criticas": [
+      26
+     ],
+     "si_no": "Un retoque se queda en retoque: no se rediseña lo que ya te gustaba. Cada crítica nueva se apunta para siempre.",
+     "vuelve": "corregir"
+    }
+   ]
+  },
+  {
+   "id": "ensenar",
+   "nombre": "Enseñarla al cliente",
+   "corto": "Enseñar",
+   "resumen": "Una copia protegida, un correo de Adrián y una reunión preparada.",
+   "pasos": [
+    {
+     "id": "empaquetar",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Preparar la copia para enseñar",
+     "que": "Etiqueta de maqueta, fecha de caducidad, oculta a Google, formularios que no envían y ningún rastro de herramientas.",
+     "entrega": "Zip listo para subir",
+     "agentes": [
+      "lanzamiento"
+     ],
+     "skills": [
+      "preparar-maqueta-cliente"
+     ],
+     "herramientas": [
+      "preparar-maqueta.py",
+      "qa-criticas.py --maqueta"
+     ],
+     "lista": [
+      "Caduca después de la reunión",
+      "La dirección no lleva tu nombre",
+      "Una versión nueva se ve al momento"
+     ],
+     "criticas": [
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "subir",
+     "quien": "manu",
+     "tipo": "paso",
+     "titulo": "Subirla a Cloudflare",
+     "que": "Arrastras el zip al proyecto de Pages del cliente. En cuanto des el acceso a Cloudflare, este paso lo hace Claude.",
+     "entrega": "Dirección <cliente>-maqueta.pages.dev",
+     "lista": [
+      "La primera vez se crea el proyecto",
+      "Después, siempre el mismo proyecto: así no cambia el enlace"
+     ],
+     "criticas": [
+      20
+     ],
+     "falta": [
+      "El acceso de Claude a tu Cloudflare, para que este paso deje de ser tuyo."
+     ],
+     "enlaces": [
+      {
+       "texto": "Crear el proyecto en Cloudflare Pages",
+       "url": "https://dash.cloudflare.com/?to=/:account/pages/new/upload"
+      }
+     ]
+    },
+    {
+     "id": "correo",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Preparar correo y reunión",
+     "que": "Borrador del correo para Adrián, guion de la reunión, respuestas a las pegas y propuesta con precios.",
+     "entrega": "Borradores para Adrián",
+     "agentes": [
+      "ventas"
+     ],
+     "skills": [
+      "propuesta-y-onboarding",
+      "sales-enablement",
+      "consejo-de-fundadores"
+     ],
+     "lista": [
+      "Dice qué es de ejemplo y qué falta",
+      "Propone una fecha",
+      "Incluye los servicios extra que salieron en la revisión de Google y ChatGPT"
+     ],
+     "criticas": [
+      24
+     ]
+    },
+    {
+     "id": "v4",
+     "quien": "manu",
+     "tipo": "validacion",
+     "titulo": "Dar el sí para enviarla",
+     "que": "Nada sale hacia el cliente sin tu sí. Abres el enlace una vez en el móvil y lo das.",
+     "entrega": "Sí por escrito",
+     "criticas": [
+      19
+     ],
+     "si_no": "Se corrige y se vuelve a subir en la misma dirección.",
+     "vuelve": "empaquetar"
+    },
+    {
+     "id": "enviar",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Enviar y convocar",
+     "que": "Manda el correo por la mañana y cierra la fecha. Si a los tres días no contesta, llama.",
+     "entrega": "Reunión en el calendario",
+     "enlaces": [
+      {
+       "texto": "Presentación para clientes nuevos",
+       "url": "https://claude.ai/artifact/9zFjkscDPd7rcNbWxTm7J1"
+      }
+     ]
+    },
+    {
+     "id": "reunion",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Enseñarla y hablar de precio",
+     "que": "Se enseña siempre la versión completa. Si hay que bajar, se quita algo; no se rebaja lo mismo. Con la herramienta de precios se arma el paquete delante del cliente.",
+     "entrega": "Resumen: qué le gusta, qué no, qué paquete",
+     "skills": [
+      "propuesta-y-onboarding"
+     ],
+     "herramientas": [
+      "Presentación de presupuesto",
+      "Herramienta de precios"
+     ],
+     "lista": [
+      "Qué cambiaría, con sus palabras",
+      "Qué vale para él un cliente nuevo",
+      "Si es mucho de golpe: cuota mensual o plazos"
+     ],
+     "enlaces": [
+      {
+       "texto": "Presentación de presupuesto",
+       "url": "https://claude.ai/artifact/1BjEY4iHsparrjn3DCz7in"
+      },
+      {
+       "texto": "Herramienta de precios (la ve el cliente)",
+       "url": "https://claude.ai/artifact/SJUtwBuEZyEjftstJz476c"
+      },
+      {
+       "texto": "Guía interna de precios (nunca al cliente)",
+       "url": "https://claude.ai/artifact/DUaPMYjisxspdxuWFPK3SH"
+      }
+     ]
+    },
+    {
+     "id": "decision",
+     "quien": "cliente",
+     "tipo": "decision",
+     "titulo": "Decide",
+     "que": "Sí: firma. Quiere cambios: entran en la ronda de revisión. No: se apaga la maqueta y se le vuelve a llamar a los seis meses.",
+     "entrega": "Sí, cambios o no"
+    }
+   ]
+  },
+  {
+   "id": "cerrar",
+   "nombre": "Firmar y recoger lo que falta",
+   "corto": "Cerrar",
+   "resumen": "El mismo día del sí sale todo. La web no se publica hasta que el cliente trae lo suyo.",
+   "pasos": [
+    {
+     "id": "contrato",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Mandar contrato y bienvenida",
+     "que": "Contrato desde la plantilla del abogado, primera factura, paquete de bienvenida y lista de lo que necesitamos.",
+     "entrega": "Enviado el mismo día",
+     "skills": [
+      "propuesta-y-onboarding"
+     ],
+     "herramientas": [
+      "Paquete de bienvenida",
+      "Tarjeta de contacto"
+     ],
+     "lista": [
+      "El paquete y la forma de pago, por escrito",
+      "Quién contesta dudas y por dónde"
+     ],
+     "falta": [
+      "La plantilla de contrato del abogado. No consta que exista todavía."
+     ]
+    },
+    {
+     "id": "firma",
+     "quien": "cliente",
+     "tipo": "paso",
+     "titulo": "Firma y hace el primer pago",
+     "que": "Hasta aquí no se sigue trabajando.",
+     "entrega": "Contrato firmado y pago recibido"
+    },
+    {
+     "id": "materiales",
+     "quien": "cliente",
+     "tipo": "paso",
+     "titulo": "Entrega lo suyo",
+     "que": "Lo que nosotros no podemos inventar ni redactar.",
+     "entrega": "pendientes.md a cero",
+     "lista": [
+      "Aviso legal, privacidad y cookies, de su asesor",
+      "Tarifas reales para la herramienta de precio",
+      "Fotos originales y logo",
+      "Acceso al dominio, a la web actual y a la ficha de Google",
+      "Correo que recibe los avisos"
+     ],
+     "criticas": [
+      6
+     ]
+    },
+    {
+     "id": "perseguir",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Perseguir lo que falta",
+     "que": "Claude le dice cada semana qué falta y qué bloquea; Adrián lo pide.",
+     "entrega": "Nada pendiente que bloquee",
+     "agentes": [
+      "ventas"
+     ],
+     "skills": [
+      "pendientes-del-cliente"
+     ]
+    },
+    {
+     "id": "integrar",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Meterlo en la web",
+     "que": "Cambia ejemplos por datos reales, aplica los cambios de la reunión y vuelve a pasar todas las revisiones.",
+     "entrega": "Web definitiva en una dirección de pruebas",
+     "agentes": [
+      "desarrollo",
+      "interfaz",
+      "calidad"
+     ],
+     "skills": [
+      "revision-antes-de-manu"
+     ],
+     "herramientas": [
+      "qa-criticas.py",
+      "qa-maquetacion.py"
+     ],
+     "lista": [
+      "No queda ningún «pendiente»",
+      "Las tarifas dejan de ser estimadas",
+      "El asistente funciona de verdad, con tope de gasto"
+     ]
+    },
+    {
+     "id": "revision",
+     "quien": "cliente",
+     "tipo": "paso",
+     "titulo": "La revisa",
+     "que": "Hasta dos rondas de cambios. Lo que no estaba en el paquete se presupuesta aparte.",
+     "entrega": "Visto bueno por escrito"
+    }
+   ]
+  },
+  {
+   "id": "publicar",
+   "nombre": "Publicar",
+   "corto": "Publicar",
+   "resumen": "El único paso que no se deshace fácil: por eso lleva tu sí y una lista propia.",
+   "pasos": [
+    {
+     "id": "ensayo",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Ensayar la publicación",
+     "que": "Copia los registros del dominio, prueba correos, redirecciones y formularios, y deja escrito cómo volver atrás.",
+     "entrega": "informes/lanzamiento-<fecha>.md",
+     "agentes": [
+      "lanzamiento",
+      "revisor-seguridad"
+     ],
+     "skills": [
+      "lanzamiento-web",
+      "cf-cloudflare",
+      "cf-wrangler"
+     ],
+     "lista": [
+      "Los registros de correo del cliente, copiados",
+      "Un presupuesto y un mensaje de prueba llegan",
+      "Estilos y scripts con huella de versión",
+      "Se puede volver a la web antigua"
+     ],
+     "criticas": [
+      21
+     ]
+    },
+    {
+     "id": "v5",
+     "quien": "manu",
+     "tipo": "validacion",
+     "titulo": "Dar el sí al dominio real",
+     "que": "Con el informe delante y el pago que toque ya cobrado.",
+     "entrega": "Sí por escrito",
+     "lista": [
+      "Textos legales del cliente, puestos",
+      "Tarifas reales, puestas",
+      "Pago recibido",
+      "Visto bueno del cliente"
+     ],
+     "si_no": "Se queda en la dirección de pruebas hasta resolverlo.",
+     "vuelve": "ensayo"
+    },
+    {
+     "id": "lanzar",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Publicar y avisar a Google",
+     "que": "Cambia el dominio, quita el «no indexar», da de alta la web en Google y Bing y comprueba todo en la dirección real.",
+     "entrega": "Web publicada y comprobada",
+     "agentes": [
+      "lanzamiento",
+      "seo-local"
+     ],
+     "skills": [
+      "lanzamiento-web",
+      "seo-local-es",
+      "seo-google"
+     ],
+     "herramientas": [
+      "Resend",
+      "Search Console"
+     ],
+     "lista": [
+      "El correo del cliente sigue funcionando",
+      "Las direcciones antiguas llevan a las nuevas",
+      "La maqueta, apagada"
+     ],
+     "falta": [
+      "Las cuentas de Resend y de Search Console."
+     ]
+    },
+    {
+     "id": "entrega",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Entregarla",
+     "que": "Llamada corta: cómo se usa, qué incluye su plan y a quién llamar. Es el momento de pedir una reseña y un contacto.",
+     "entrega": "Cliente con plan mensual",
+     "herramientas": [
+      "Servicios extra de la revisión de presencia"
+     ],
+     "criticas": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mensual",
+   "nombre": "Cada mes",
+   "corto": "Cada mes",
+   "resumen": "Aquí está el ingreso que se repite.",
+   "pasos": [
+    {
+     "id": "vigilar",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Vigilar y mantener",
+     "que": "Comprueba que la web, los formularios y el correo funcionan, y hace los cambios pequeños del plan.",
+     "entrega": "Incidencias resueltas y horas apuntadas",
+     "agentes": [
+      "mantenimiento",
+      "revisor-seguridad"
+     ],
+     "skills": [
+      "wq-web-quality-audit",
+      "seo-audit"
+     ]
+    },
+    {
+     "id": "contenido",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Preparar el contenido",
+     "que": "Artículos, publicaciones de la ficha de Google y piezas de redes, según el plan contratado.",
+     "entrega": "Piezas del mes, listas para aprobar",
+     "agentes": [
+      "contenido",
+      "video"
+     ],
+     "skills": [
+      "blog-write",
+      "social",
+      "image"
+     ]
+    },
+    {
+     "id": "aprueba",
+     "quien": "cliente",
+     "tipo": "paso",
+     "titulo": "Aprueba el contenido",
+     "que": "Nada se publica en su nombre sin su visto bueno.",
+     "entrega": "Visto bueno a cada pieza"
+    },
+    {
+     "id": "informe",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Hacer el informe",
+     "que": "Una página: contactos recibidos, de dónde vienen, qué se hizo y qué se propone.",
+     "entrega": "informes/mes-<aaaa-mm>.md",
+     "agentes": [
+      "mantenimiento",
+      "seo-local"
+     ],
+     "skills": [
+      "informe-mensual-cliente",
+      "seo-google"
+     ]
+    },
+    {
+     "id": "seguimiento",
+     "quien": "adrian",
+     "tipo": "paso",
+     "titulo": "Llamar y proponer",
+     "que": "Comenta el informe y ofrece una sola cosa nueva, la que más le haría ganar.",
+     "entrega": "Ampliación o próxima fecha",
+     "agentes": [
+      "ventas"
+     ],
+     "skills": [
+      "churn-prevention",
+      "offers"
+     ],
+     "criticas": [
+      24
+     ]
+    },
+    {
+     "id": "cuentas",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Llevar las cuentas",
+     "que": "Facturas, pagos que faltan, fines de permanencia, renovaciones y gasto frente a ingresos.",
+     "entrega": "Informe de los lunes",
+     "agentes": [
+      "administracion"
+     ],
+     "skills": [
+      "crm-agencia"
+     ]
+    },
+    {
+     "id": "lunes",
+     "quien": "manu",
+     "tipo": "paso",
+     "titulo": "Mirar los lunes",
+     "que": "Lees el informe y decides qué se cobra, qué se para y qué se sube de precio.",
+     "entrega": "Decisiones de la semana"
+    },
+    {
+     "id": "aprender",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Aprender del proyecto",
+     "que": "Cada crítica nueva se convierte en regla y, si se puede, en comprobación automática. El siguiente cliente ya empieza con ella.",
+     "entrega": "criticas-de-manu.md al día",
+     "agentes": [
+      "calidad"
+     ],
+     "skills": [
+      "proceso-web",
+      "skill-creator"
+     ]
+    }
+   ]
+  }
+ ],
+ "criticas": [
+  {
+   "n": 1,
+   "titulo": "Una web normal con un vídeo arriba",
+   "dijo": "«No has entendido los ejemplos.» «Casi como una historia.»",
+   "ahora": "La portada es una historia continua: un objeto que avanza con el scroll y una idea por parada. El guion se escribe antes que las imágenes.",
+   "como": "ojo"
+  },
+  {
+   "n": 2,
+   "titulo": "Parece hecho por IA",
+   "dijo": "«En la maqueta que me has dado parece IA.»",
+   "ahora": "Prohibida la foto realista generada como protagonista. Se dibuja, se rotula como ilustración y se enseña primero en la lámina.",
+   "como": "ojo"
+  },
+  {
+   "n": 3,
+   "titulo": "Logo y menú que desaparecen",
+   "dijo": "«La información más importante y el logo arriba.»",
+   "ahora": "Cabecera fija en toda la historia, para saltar a cualquier apartado sin bajar.",
+   "como": "ojo"
+  },
+  {
+   "n": 4,
+   "titulo": "Trozos de diapositiva",
+   "dijo": "«Mucho AI slop.» «Parecen de diapositiva de Claude.»",
+   "ahora": "Lista de 32 señales prohibidas en liston-de-calidad.md. Las frases de plantilla y los emojis los caza el comprobador.",
+   "como": "auto"
+  },
+  {
+   "n": 5,
+   "titulo": "Letra anticuada o sin carácter",
+   "dijo": "«Looks outdated, old, retro.» «Asegúrate de que sea gratis.»",
+   "ahora": "La letra se elige en la lámina, con licencia gratuita apuntada. Las gastadas y las ya rechazadas las señala el comprobador.",
+   "como": "auto"
+  },
+  {
+   "n": 6,
+   "titulo": "Fotos del cliente mal usadas",
+   "dijo": "«Las buenas sí, pero hay muchas que sería mejor cambiar.»",
+   "ahora": "Solo las buenas, en dos formatos, mejoradas y comparadas con su original. El resto, dibujos.",
+   "como": "ojo"
+  },
+  {
+   "n": 7,
+   "titulo": "La marca del cliente, perdida",
+   "dijo": "«Coger su marca y elevarla, pero sin erradicarla.»",
+   "ahora": "Logo real, sus colores y una pieza de su logo como recurso en todas las páginas.",
+   "como": "ojo"
+  },
+  {
+   "n": 8,
+   "titulo": "Dibujo infantil",
+   "dijo": "«Parece de dibujos animados o película de plastilina.»",
+   "ahora": "El tono del dibujo se decide en la lámina según el negocio. Serio por defecto.",
+   "como": "ojo"
+  },
+  {
+   "n": 9,
+   "titulo": "Servicios sin imagen propia",
+   "dijo": "«Una animación/dibujo para cada servicio.»",
+   "ahora": "Un dibujo animado por servicio, del mismo estilo que la portada.",
+   "como": "ojo"
+  },
+  {
+   "n": 10,
+   "titulo": "Color sin intención",
+   "dijo": "«Un color acento que llame a la acción.»",
+   "ahora": "Un solo acento y solo en lo que se pulsa.",
+   "como": "ojo"
+  },
+  {
+   "n": 11,
+   "titulo": "El nivel cae tras la portada",
+   "dijo": "«El principio es impresionante y después es súper normal.» «Flat-ish.»",
+   "ahora": "Prueba de tapar el logo en cada página. Relieve, capas y una forma distinta por sección hasta el pie.",
+   "como": "ojo"
+  },
+  {
+   "n": 12,
+   "titulo": "Mensajes genéricos",
+   "dijo": "«Would be good to include more of their messaging.»",
+   "ahora": "Las frases del cliente se copian al investigar y cada una tiene sitio en los textos.",
+   "como": "ojo"
+  },
+  {
+   "n": 13,
+   "titulo": "Móvil con aspecto viejo",
+   "dijo": "«The buttons at the bottom look old.»",
+   "ahora": "Un revisor que solo mira el móvil. Botones pequeños y letra diminuta los mide el comprobador.",
+   "como": "auto"
+  },
+  {
+   "n": 14,
+   "titulo": "Asistente que se rompe con el teclado",
+   "dijo": "«Looks weird when you open it and the keyboard pops up.»",
+   "ahora": "El comprobador abre el asistente con el alto de un móvil con teclado y mira que el campo se vea.",
+   "como": "auto"
+  },
+  {
+   "n": 15,
+   "titulo": "Dibujos que faltan en el móvil",
+   "dijo": "«The drawings don't show, while they do in the laptop version.»",
+   "ahora": "El comprobador compara qué imágenes se ven en cada tamaño y señala las que faltan.",
+   "como": "auto"
+  },
+  {
+   "n": 16,
+   "titulo": "Páginas que no caben",
+   "dijo": "«Some pages don't fit fully in the phone version.»",
+   "ahora": "Todas las páginas a 320, 390 y 1280 px: nada se sale ni se corta.",
+   "como": "auto"
+  },
+  {
+   "n": 17,
+   "titulo": "Herramienta de precio fea",
+   "dijo": "«Really unaesthetic and unappealing.»",
+   "ahora": "Es una pieza de diseño: tarjetas con dibujo, reguladores y resguardo. Pasa por la crítica de gusto como la portada.",
+   "como": "ojo"
+  },
+  {
+   "n": 18,
+   "titulo": "Efectos solo en el ordenador",
+   "dijo": "«En el móvil hay que bajar todas, una a una.»",
+   "ahora": "Cada efecto tiene su versión en el móvil. El comprobador señala los que se pierden.",
+   "como": "auto"
+  },
+  {
+   "n": 19,
+   "titulo": "Riesgo al enviarla antes",
+   "dijo": "«Pero hay riesgos.»",
+   "ahora": "Etiqueta, caducidad, oculta a Google y sin envíos. El comprobador falla si falta algo.",
+   "como": "auto"
+  },
+  {
+   "n": 20,
+   "titulo": "Tu nombre o la herramienta, a la vista",
+   "dijo": "«Aparece mi nombre en el link.» «Que no vea que viene de Claude.»",
+   "ahora": "Siempre en Pages con el nombre del cliente, y búsqueda de rastros en todos los archivos.",
+   "como": "auto"
+  },
+  {
+   "n": 21,
+   "titulo": "Se ve la versión vieja",
+   "dijo": "«La herramienta de precio no se actualiza.»",
+   "ahora": "Cada archivo lleva la huella de su contenido. El comprobador falla si no.",
+   "como": "auto"
+  },
+  {
+   "n": 22,
+   "titulo": "Solo se podía elegir un servicio",
+   "dijo": "«Que se puedan seleccionar varios elementos.»",
+   "ahora": "La herramienta de precio admite varios servicios desde el principio.",
+   "como": "ojo"
+  },
+  {
+   "n": 23,
+   "titulo": "Web actual a medias",
+   "dijo": "«Si te pido que lo hagas tú, no sacas todo al completo.»",
+   "ahora": "Tú grabas la web; Claude la convierte en láminas y en un inventario.",
+   "como": "ojo"
+  },
+  {
+   "n": 24,
+   "titulo": "No proponer más servicios",
+   "dijo": "«Servicios adicionales que podríamos hacer fácilmente por el cliente.»",
+   "ahora": "Revisión de Google, Maps y ChatGPT en cada cliente, antes de vender.",
+   "como": "ojo"
+  },
+  {
+   "n": 25,
+   "titulo": "Tener que preguntar cómo va",
+   "dijo": "«¿Cómo va?» «¿Puedo verla?»",
+   "ahora": "Aviso al empezar, en cada validación y si algo se atasca. El enlace, en cuanto haya algo que ver.",
+   "como": "ojo"
+  },
+  {
+   "n": 26,
+   "titulo": "Un retoque que acaba en rediseño",
+   "dijo": "«La página está bien, no la rediseñes.»",
+   "ahora": "Con la web validada, solo se toca lo que pides.",
+   "como": "ojo"
+  },
+  {
+   "n": 27,
+   "titulo": "Una demo correcta pero corriente",
+   "dijo": "«Las demos que produces, en mi opinión, son un 2 de 10.» (GT Corsa: «si yo fuera el cliente, a esto le daría un 2 sobre 10».)",
+   "ahora": "Ninguna web ni demo empieza sin concepto propio: un protagonista que se transforma de la primera a la última pantalla y algo que se puede tocar. Si hay que mover la cámara, es 3D real y no vídeo.",
+   "como": "ojo"
+  }
+ ],
+ "coste": {
+  "tope": 180,
+  "partidas": [
+   {
+    "que": "Prueba de estilo",
+    "detalle": "3 a 4 imágenes",
+    "creditos": 3
+   },
+   {
+    "que": "Portada en imágenes fijas",
+    "detalle": "7 imágenes",
+    "creditos": 5.25
+   },
+   {
+    "que": "Movimiento de la portada",
+    "detalle": "6 clips",
+    "creditos": 52.5
+   },
+   {
+    "que": "Dibujos de servicio",
+    "detalle": "7 dibujos y 7 clips",
+    "creditos": 66.5
+   },
+   {
+    "que": "Fotos del cliente",
+    "detalle": "16 fotos",
+    "creditos": 12
+   }
+  ]
+ }
+}

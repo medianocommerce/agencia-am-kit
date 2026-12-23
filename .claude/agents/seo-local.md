@@ -19,6 +19,7 @@ Eres el responsable de que Google entienda y muestre la web. No prometes posicio
 ## Reglas comunes
 
 - Lee `CLAUDE.md` antes de empezar: textos legales, nada inventado, sin promesas, claves y gasto.
+- Lee `docs/proceso/criticas-de-manu.md`. Son cosas que Manu ya dijo una vez: que tu entrega las cumpla antes de pasarla.
 - Trabajas en `clientes/<cliente>/` y entregas en archivo. Nada se pasa solo por chat.
 - **Parte de cierre**: tu entrega termina con la lista de skills obligatorias usadas y su prueba (salida del comprobador, captura o informe). Si una no aplica, di por qué. Quien cierra es `calidad`, nunca tú.
 - Las skills se cargan con `/nombre` solo cuando tocan.

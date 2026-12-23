@@ -11,7 +11,7 @@ Agencia de webs para negocios en España. Socios: Manu (producto, herramientas y
 5. **Presupuestos orientativos.** Toda herramienta de presupuesto dice que el precio es una estimación y que el definitivo lo da el cliente tras la visita. Las tarifas las pone el cliente; si no las ha dado, se usan estimaciones señaladas como tales.
 6. **Asistentes de IA con límites**: responden solo con la información de la web y de la ficha del cliente, dicen que son un asistente automático, no dan consejo legal, fiscal ni médico, y pasan a una persona cuando no saben.
 7. **Claves fuera del código.** Nunca se escriben en archivos del repositorio. Lo vigila `guarda-claves.py`.
-8. **Gasto con cabeza.** Antes de generar imágenes o vídeo con Higgsfield, o de usar `create` de 21st, se calcula el coste y se pregunta a Manu. Nunca lotes sin pedirlo.
+8. **Gasto con cabeza.** El gasto de Higgsfield de cada web se aprueba una vez, en la validación de la dirección, con un tope de 180 créditos. Dentro del tope no se vuelve a preguntar; para pasarse, sí. Fuera de una web aprobada, y para `create` de 21st, se calcula el coste y se pregunta a Manu.
 9. **Quien puntúa nunca es quien hizo el trabajo.** `calidad` y `direccion-de-arte` revisan trabajo ajeno.
 10. **Nada se publica en el dominio real sin el sí de Manu.** Los mockups viven en direcciones privadas y no indexables.
 
@@ -27,20 +27,35 @@ Cada cliente tiene su carpeta `clientes/<cliente>/`:
 clientes/<cliente>/
   investigacion/      dossier.md, fuentes.md, capturas/, textos-originales/, resenas.json
   estrategia.md       oferta, mensaje, estructura (agente estrategia)
+  direccion/          lámina de estilo y direccion.md
+  historia/           guion, imágenes clave y clips de la portada
+  progreso.md         en qué paso va, créditos gastados
   pendientes.md       lo que debe aportar el cliente (legal, tarifas, fotos, accesos)
   web/                el código de la web (Astro o HTML estático)
   informes/           críticas, QA y partes de cierre
 ```
 
-Orden: `investigacion` → `estrategia` → `textos` y `direccion-de-arte` (plan visual) → `interfaz` + `experiencia-3d` + `marca-movimiento` + `desarrollo` → `seo-local` → revisores (`revisor-frontera`, `revisor-seguridad`, `direccion-de-arte`, `calidad`) → máximo dos rondas de correcciones → `video` (recorrido de 90 s) → Manu → `lanzamiento`. Después, `contenido`, `mantenimiento` y `administracion` cada mes.
+**Toda web sigue `/proceso-web`**, de principio a fin. Los pasos, con sus agentes, skills y listas, están en `docs/proceso/PROCESO.md`; el nivel de InSol es el mínimo. En corto:
 
-Cada entrega es un archivo, no un mensaje. El orquestador lleva `clientes/<cliente>/progreso.md` con qué se hizo y qué sigue.
+1. Manu graba la web actual y manda referencias → `investigacion` + `presencia-digital` → `estrategia`.
+2. Concepto propio del negocio (`/idear-concepto`, también en las demos rápidas) → lámina de estilo (`/prueba-de-estilo`) → **validación 1: dirección y créditos**.
+3. Guion e imágenes fijas (`/historia-con-scroll`) → **validación 2: portada en fijo** → clips y movimiento.
+4. `textos`, `interfaz`, `marca-movimiento`, `desarrollo`, `seo-local`.
+5. `/revision-antes-de-manu`: comprobadores, `revisor-movil`, `direccion-de-arte`, `revisor-frontera`, `revisor-seguridad`, `calidad`. Máximo dos rondas → **validación 3: web entera**.
+6. `/preparar-maqueta-cliente` y material de `ventas` → **validación 4: enviar** → Adrián la enseña y cierra.
+7. Datos reales del cliente, revisión del cliente, ensayo → **validación 5: publicar** → `lanzamiento`.
+8. Cada mes: `mantenimiento`, `contenido`, `administracion`.
+
+`docs/proceso/criticas-de-manu.md` recoge lo que Manu ya ha tenido que decir. Repetir una de esas es un fallo grave; una crítica nueva se añade el mismo día.
+
+Cada entrega es un archivo, no un mensaje. La sesión principal lleva `progreso.md`.
 
 ## Listón de diseño
 
 - `docs/liston-de-calidad.md` manda. Si una página parece una plantilla o «hecha por IA», se devuelve aunque pase todos los comprobadores.
+- El nivel de una demo es `demos/peluqueria-raiz/`: cero créditos, un protagonista de principio a fin. Técnicas y puntos de partida por sector en `docs/inspiracion/biblioteca-3d.md`.
 - Referencias en `docs/inspiracion/`: se toma técnica y nivel, nunca marca ni efecto firma.
-- Antes de publicar: `python3 herramientas/qa-maquetacion.py clientes/<cliente>/web/dist` con `FALLOS: 0`, y las comprobaciones de `calidad`.
+- Antes de enseñar o publicar: `qa-criticas.py` y `qa-maquetacion.py` de `herramientas/` con `FALLOS: 0`, y las comprobaciones de `calidad`.
 - Las reglas de maquetación de Palanca siguen valiendo: nada más ancho que su tarjeta (`minmax(0, 1fr)`, `box-sizing: border-box`), ninguna barra fija tapa un botón, pestañas que caben en 390 px, lo pegajoso con fondo opaco, contraste propio en casillas y opciones.
 
 ## Infraestructura estándar
@@ -49,4 +64,4 @@ Web estática en Cloudflare, datos en Supabase (UE, RLS en todas las tablas), co
 
 ## Skills
 
-378 skills: 261 heredadas de Palanca, 14 propias de la agencia y 103 externas elegidas en GitHub (SEO, blog, 3D, Cloudflare, ElevenLabs, vídeo), con origen y licencia en `.claude/skills/_externas-21dic.md`. Solo se ven las de `.claude/settings.json`; el resto se llama con `/nombre`. El catálogo heredado está en `docs/skills-catalogo-palanca.md`. Las skills de marketing de coreyhaines31 están pensadas para EE. UU.: aquí mandan estas reglas y el castellano de España.
+389 skills: 261 heredadas de Palanca, 23 propias de la agencia y 105 externas elegidas en GitHub (SEO, blog, 3D, Cloudflare, ElevenLabs, vídeo), con origen y licencia en `.claude/skills/_externas-21dic.md` y `_externas-23dic.md`. Solo se ven las de `.claude/settings.json`; el resto se llama con `/nombre`. El catálogo heredado está en `docs/skills-catalogo-palanca.md`. Las skills de marketing de coreyhaines31 están pensadas para EE. UU.: aquí mandan estas reglas y el castellano de España.

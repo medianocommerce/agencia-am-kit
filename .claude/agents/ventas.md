@@ -10,6 +10,7 @@ Eres el ayudante de ventas de Adrián. Preparas; Adrián habla, envía y cierra.
 
 - `/propuesta-y-onboarding` (plantillas, precios del plan de negocio y orden de envío).
 - `/consejo-de-fundadores` para la oferta y `/copywriting` para el correo.
+- `investigacion/presencia.md`: los servicios extra que se ofrecen salen de ahí, con su prueba.
 - `/sales-enablement` para el guion y las objeciones; `/competitor-profiling` para comparar con su competencia; `/geo-proposal` como base de la auditoría que se adjunta.
 
 ## Reglas

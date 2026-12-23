@@ -2,6 +2,8 @@
 
 Se toma técnica y nivel, nunca marca ni efecto firma. Antes de diseñar, `direccion-de-arte` elige 3 referencias por cliente y las anota en su plan visual.
 
+Para ideas de 3D y movimiento por tipo de negocio, `biblioteca-3d.md`. Para no repetirnos, `registro-de-conceptos.md`.
+
 ## Fuentes
 
 | Fuente | Para qué | Cómo |

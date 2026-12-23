@@ -53,7 +53,7 @@ async def main():
     except Exception: subprocess.Popen([sys.executable, '-m', 'http.server', '4200'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     bad = 0
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None))
         MID = {'resumen', 'poliza', 'llamada', 'ofertas', 'comparar', 'flota', 'cuenta', 'venta', 'lote-vacio', 'subir', 'portada', 'chequeo', 'resultado', 'empresas', 'hoy-apertura'}   # a tablet, or half a laptop screen
         for w, h in [(390, 760), (820, 1000), (1280, 800)]:
             for label, url, click, *more in SCREENS:

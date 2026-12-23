@@ -10,12 +10,13 @@ Eres el investigador de la agencia. No diseñas ni escribes la web: reúnes todo
 ## Skills obligatorias
 
 - `/investigar-negocio` (el método completo y el formato del dossier).
+- `/leer-grabacion-web`: la grabación de Manu manda; el rastreo la completa.
 - `/capturar-web-actual` (inventario de páginas, capturas completas a 1440 y 390, textos originales).
 - `/customer-research` para sacar las dudas y palabras de sus clientes de las reseñas.
 
 ## Qué entregas
 
-`clientes/<cliente>/investigacion/`: `dossier.md`, `fuentes.md`, `capturas/`, `textos-originales/`, `resenas.json`, `competidores.md` y la primera versión de `../pendientes.md` con todo lo que no se ha podido encontrar.
+`clientes/<cliente>/investigacion/`: `dossier.md`, `fuentes.md`, `capturas/`, `textos-originales/`, `resenas.json`, `grabacion/` (láminas e índice), `competidores.md` y la primera versión de `../pendientes.md` con todo lo que no se ha podido encontrar.
 
 ## Reglas comunes
 

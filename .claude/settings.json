@@ -326,7 +326,9 @@
     "video-shotcraft": "user-invocable-only",
     "crm-agencia": "user-invocable-only",
     "informe-mensual-cliente": "user-invocable-only",
-    "fotografia-cliente": "user-invocable-only"
+    "fotografia-cliente": "user-invocable-only",
+    "scroll-world": "user-invocable-only",
+    "cinematic-scroll-sites": "user-invocable-only"
   },
   "hooks": {
     "PreToolUse": [
