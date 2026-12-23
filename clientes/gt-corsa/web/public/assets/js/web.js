@@ -140,7 +140,7 @@ function busca(){
   const filtra=Q.m||Q.t||Q.tope<1900,ver=Q.todo||filtra?r:r.slice(0,movil()?6:9);
   $('#cuenta').textContent=r.length?(r.length===1?'Un coche te encaja.':filtra?`${r.length} coches te encajan.`:`${r.length} coches, todos nuestros.`):'Con esos filtros no queda ninguno. Sube un poco el precio o cambia de marca.';
   const viejos={};$$('#lista li').forEach(l=>viejos[l.dataset.k]=l.getBoundingClientRect());
-  $('#lista').innerHTML=ver.map(f=>`<li data-k="${f.k}"><button type="button" data-coche="${f.k}"><span class="foto"><img src="assets/flota/${f.k}.webp" alt="" width="590" height="218" loading="lazy"></span><span class="dato"><b>${f.n}</b><span class="eu">${f.p?euro(f.p):'Consultar'}</span><span>${f.m}</span><span>${f.p?'al día, desde':''}</span></span></button></li>`).join('');
+  $('#lista').innerHTML=ver.map(f=>`<li data-k="${f.k}"><button type="button" data-coche="${f.k}"><span class="foto"><img src="assets/flota/${f.k}.webp" alt="" width="900" height="483" loading="lazy"></span><span class="dato"><b>${f.n}</b><span class="eu">${f.p?euro(f.p):'Consultar'}</span><span>${f.m}</span><span>${f.p?'al día, desde':''}</span></span></button></li>`).join('');
   $('#mas').hidden=ver.length===r.length;$('#mas').style.display=$('#mas').hidden?'none':'';
   if(!calma)$$('#lista li').forEach((l,i)=>{const a=viejos[l.dataset.k],b=l.getBoundingClientRect();
     if(a)l.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:560,easing:'cubic-bezier(.16,1,.3,1)'});
@@ -185,12 +185,12 @@ function abre(k,meses){
   const f=flota[k],s=SALON.find(x=>x.k===k);R.f=f;R.s=s;R.meses=meses;
   $('#cnom').textContent=s?s.apodo:f.n;$('#cfra').textContent=s?`${f.m} ${f.n}. ${s.frase}`:f.m+', de la flota propia de GT Corsa.';
   $('#cdat').innerHTML=(s?[['Potencia',s.cv+' CV'],['0 a 100',s.s+' s'],['Motor',s.motor],['Plazas',s.pl],['Incluidos','250 km al día'],['Fianza',euro(s.fi)]]:[['Por día',f.p?'Desde '+euro(f.p):'A consultar'],['Marca',f.m]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('#cmuro').textContent=s?s.apodo:'';$('#cfoto').hidden=!!s;if(!s)$('#cfoto img').src=`assets/flota/${k}.webp`,$('#cfoto img').alt=f.m+' '+f.n;
+  $('#cmuro').textContent=s?s.apodo:'';$('#cfoto').hidden=!!s;if(!s)$('#cfoto img').src=`assets/flota/grande/${k}.webp`,$('#cfoto img').classList.add('apagado'),$('#cfoto img').alt=f.m+' '+f.n;
   const roma=k==='roma';$('#vistas').hidden=!roma;cv.hidden=!roma;cimg.hidden=!s||roma;$('#caja .coches').style.display=s?'':'none';
-  $('#caja .escena').style.opacity=s?1:.35;$('#espera').style.display=roma?'':'none';$('#cmuro').classList.add('no');$('#cmsg').textContent='';
+  $('#caja .escena').style.opacity=s?1:0;$('#espera').style.display=roma?'':'none';$('#cmuro').classList.add('no');$('#cmsg').textContent='';
   $('#cciu').value=ciudad;R.dias=1;cuenta();
   caja.classList.add('oscura');if(!caja.open)caja.showModal();if(s)ajusta();caja.scrollTop=0;document.body.classList.add('quieto');
-  if(roma)tapa();else if(s){cimg.src=`assets/img/${k}.webp`;cimg.classList.add('apagado');setTimeout(()=>{cimg.classList.remove('apagado');destapado()},500)}else setTimeout(destapado,60);
+  if(roma)tapa();else if(s){cimg.src=`assets/img/${k}.webp`;cimg.classList.add('apagado');setTimeout(()=>{cimg.classList.remove('apagado');destapado()},500)}else{const m=$('#cfoto img'),v=()=>setTimeout(()=>{m.classList.remove('apagado');destapado()},350);m.decode().then(v,v)}
 }
 // el nombre cabe siempre en la pared que deja libre el panel
 function ajusta(){const m=$('#cmuro'),e=$('#caja .escena'),ph=movil(),W=e.offsetWidth,ce=ph?1:Math.min(1,(innerWidth-400)/(W*.8));e.style.setProperty('--ce',ce);e.style.setProperty('--cy',-Math.max(0,innerHeight-e.offsetHeight*ce)*.38+'px');
