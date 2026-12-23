@@ -9,6 +9,8 @@ InSol pasó por tres estilos enteros antes de gustar: casa fotorrealista («pare
 
 ## 1. Pensar
 
+El concepto ya viene decidido en `direccion/concepto.md` (`/idear-concepto`). Si no existe, para y hazlo antes: la lámina viste una idea, no la sustituye.
+
 Con `estrategia.md`, la lista de piezas de marca y las referencias de Manu delante:
 
 - **Idea en una frase** que solo valga para este negocio. Prueba: cambia el nombre por el de un competidor; si sigue valiendo, no es idea.

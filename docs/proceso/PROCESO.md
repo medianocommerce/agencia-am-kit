@@ -2,7 +2,7 @@
 
 # Proceso de una web, de principio a fin
 
-Pasos por persona: Claude 30, Adrián 8, Cliente 6, Manu 9.
+Pasos por persona: Claude 31, Adrián 8, Cliente 6, Manu 9.
 
 ## Encontrar clientes
 
@@ -129,6 +129,22 @@ A quién le habla, sus diez dudas, qué promete sin exagerar, qué pruebas tiene
 ## Elegir el estilo
 
 El sitio barato para equivocarse. En InSol hicimos tres estilos enteros; aquí se decide con tres imágenes.
+
+### Inventar el concepto (Claude)
+
+Qué objeto del oficio protagoniza toda la web, en qué se va transformando, qué toca el visitante y con qué técnica se hace. Tres conceptos distintos, puntuados, y uno elegido.
+
+- Entrega: direccion/concepto.md
+- Agentes: `experiencia-3d`, `direccion-de-arte`
+- Skills: `/idear-concepto`, `/blender-higgsfield`
+- Herramientas: Sin créditos
+- Críticas que previene: 1 (una web normal con un vídeo arriba), 27 (una demo correcta pero corriente)
+
+- [ ] El protagonista llega hasta la última pantalla
+- [ ] Sin textos se entiende a qué se dedica
+- [ ] Hay algo que el cliente final quiere tocar
+- [ ] Trece puntos o más de dieciséis
+- [ ] No repite el concepto de otra web nuestra
 
 ### Hacer la prueba de estilo (Claude)
 
@@ -343,7 +359,7 @@ Nota de 1 a 10 en idea, letra, composición, color, imagen, movimiento y texto, 
 - Críticas que previene: 2 (parece hecho por ia), 4 (trozos de diapositiva), 5 (letra anticuada o sin carácter), 8 (dibujo infantil), 11 (el nivel cae tras la portada)
 
 - [ ] Al lado de la web de InSol no pierde
-- [ ] Ninguna de tus 26 críticas se repite
+- [ ] Ninguna de tus 27 críticas se repite
 
 ### Revisar lo legal y la seguridad (Claude)
 

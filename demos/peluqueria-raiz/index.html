@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Raíz, peluquería de demostración</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demostración de web 3D para una peluquería inventada.">
+<meta name="claude:search" content="Demostración de web 3D para una peluquería inventada. Una melena en tiempo real llena la página y, al bajar, cambia de color, se peina, se corta y vuelve a crecer. Se elige color, peinado, largo, servicio y cita.">
+<meta name="theme-color" content="#FFC629">
+<link rel="preload" href="fuentes/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#servicios">Ir a servicios y precios</a>
+
+<!-- Fondo: dos capas iguales. La nueva baja a la vez que el tinte. -->
+<div class="fondo" id="capaA" aria-hidden="true"></div>
+<div class="fondo" id="capaB" aria-hidden="true"></div>
+
+<canvas id="pelo" aria-hidden="true"></canvas>
+
+<header>
+  <a class="marca" href="#inicio">Raíz</a>
+  <nav aria-label="Principal">
+    <a href="#color">Color</a><a href="#peinado">Peinado</a><a href="#corte">Corte</a><a href="#servicios">Precios</a>
+  </nav>
+  <a class="boton" href="#cita">Pedir cita</a>
+</header>
+
+<div class="regla" aria-hidden="true"><i></i></div>
+
+<main>
+  <section id="inicio" style="--alto:170">
+    <div class="fijo">
+      <h1 aria-label="Raíz. Peluquería"></h1>
+      <div class="pie-hero">
+        <p class="grande">Tu pelo, de la raíz a las puntas.</p>
+        <p>Color, peinado y corte. Baja y pruébatelo todo antes de sentarte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="color" style="--alto:230">
+    <div class="fijo">
+      <div class="texto">
+        <h2>Pruébate el color antes de sentarte.</h2>
+        <p>Elige uno y mira cómo baja desde la raíz.</p>
+        <div class="tintes" role="group" aria-label="Color del pelo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peinado" style="--alto:460">
+    <div class="fijo">
+      <div class="texto">
+        <h2>Hoy liso. El sábado, ya veremos.</h2>
+        <p id="fraseEstilo" aria-live="polite">Cae recto y devuelve la luz.</p>
+        <div class="estilos" role="group" aria-label="Peinado"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="corte" style="--alto:330">
+    <div class="fijo">
+      <div class="texto">
+        <h2>Dos dedos son dos dedos.</h2>
+        <p>Dinos cuánto y cortamos eso. Ni un centímetro más.</p>
+        <label class="medida"><span>Cortar</span><output id="cm">4 cm</output>
+          <input id="cuanto" type="range" min="2" max="30" value="4" step="1" aria-label="Centímetros que quieres cortar"></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="libre">
+    <div class="lista">
+      <h2>Toca un servicio y míralo en el pelo.</h2>
+      <ul></ul>
+      <p class="nota">Precios de ejemplo. En una web real los pone la peluquería.</p>
+    </div>
+  </section>
+
+  <section id="crece" style="--alto:240">
+    <div class="fijo">
+      <div class="texto">
+        <h2>Y vuelve a crecer.</h2>
+        <p>Más o menos un centímetro al mes. Te avisamos cuando toque repasar las puntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cita" class="libre">
+    <form class="cita" novalidate>
+      <h2>¿Te lo recogemos?</h2>
+      <p id="resumen"></p>
+      <fieldset><legend>Día</legend><div class="fichas" id="dias"></div></fieldset>
+      <fieldset><legend>Hora</legend><div class="fichas" id="horas"></div></fieldset>
+      <label class="campo">Nombre<input name="nombre" autocomplete="given-name" required></label>
+      <button class="boton" type="submit">Pedir esta cita</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Raíz es una peluquería inventada para enseñar esta web. No existe ni recoge datos.</p>
+  <p>Aviso legal, privacidad y cookies: PENDIENTE DEL CLIENTE.</p>
+</footer>
+<noscript><style>canvas,.regla{display:none}</style></noscript>
+<script type="module" src="web.js"></script>
+</body>
+</html>

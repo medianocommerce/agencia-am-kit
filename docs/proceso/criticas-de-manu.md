@@ -211,3 +211,11 @@ Comprobación: se mira.
 Con la web validada, solo se toca lo que pides.
 
 Comprobación: se mira.
+
+## 27. Una demo correcta pero corriente
+
+> «Las demos que produces, en mi opinión, son un 2 de 10.» (GT Corsa: «si yo fuera el cliente, a esto le daría un 2 sobre 10».)
+
+Ninguna web ni demo empieza sin concepto propio: un protagonista que se transforma de la primera a la última pantalla y algo que se puede tocar. Si hay que mover la cámara, es 3D real y no vídeo.
+
+Comprobación: se mira.

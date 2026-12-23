@@ -1,5 +1,5 @@
 {
- "version": "22 dic 2026",
+ "version": "23 dic 2026",
  "quien": {
   "manu": {
    "nombre": "Manu",
@@ -237,6 +237,36 @@
    "corto": "Estilo",
    "resumen": "El sitio barato para equivocarse. En InSol hicimos tres estilos enteros; aquí se decide con tres imágenes.",
    "pasos": [
+    {
+     "id": "concepto",
+     "quien": "claude",
+     "tipo": "paso",
+     "titulo": "Inventar el concepto",
+     "que": "Qué objeto del oficio protagoniza toda la web, en qué se va transformando, qué toca el visitante y con qué técnica se hace. Tres conceptos distintos, puntuados, y uno elegido.",
+     "entrega": "direccion/concepto.md",
+     "agentes": [
+      "experiencia-3d",
+      "direccion-de-arte"
+     ],
+     "skills": [
+      "idear-concepto",
+      "blender-higgsfield"
+     ],
+     "herramientas": [
+      "Sin créditos"
+     ],
+     "lista": [
+      "El protagonista llega hasta la última pantalla",
+      "Sin textos se entiende a qué se dedica",
+      "Hay algo que el cliente final quiere tocar",
+      "Trece puntos o más de dieciséis",
+      "No repite el concepto de otra web nuestra"
+     ],
+     "criticas": [
+      1,
+      27
+     ]
+    },
     {
      "id": "lamina",
      "quien": "claude",
@@ -667,7 +697,7 @@
      ],
      "lista": [
       "Al lado de la web de InSol no pierde",
-      "Ninguna de tus 26 críticas se repite"
+      "Ninguna de tus 27 críticas se repite"
      ],
      "criticas": [
       2,
@@ -1384,6 +1414,13 @@
    "titulo": "Un retoque que acaba en rediseño",
    "dijo": "«La página está bien, no la rediseñes.»",
    "ahora": "Con la web validada, solo se toca lo que pides.",
+   "como": "ojo"
+  },
+  {
+   "n": 27,
+   "titulo": "Una demo correcta pero corriente",
+   "dijo": "«Las demos que produces, en mi opinión, son un 2 de 10.» (GT Corsa: «si yo fuera el cliente, a esto le daría un 2 sobre 10».)",
+   "ahora": "Ninguna web ni demo empieza sin concepto propio: un protagonista que se transforma de la primera a la última pantalla y algo que se puede tocar. Si hay que mover la cámara, es 3D real y no vídeo.",
    "como": "ojo"
   }
  ],

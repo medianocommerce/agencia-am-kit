@@ -38,7 +38,7 @@ clientes/<cliente>/
 **Toda web sigue `/proceso-web`**, de principio a fin. Los pasos, con sus agentes, skills y listas, están en `docs/proceso/PROCESO.md`; el nivel de InSol es el mínimo. En corto:
 
 1. Manu graba la web actual y manda referencias → `investigacion` + `presencia-digital` → `estrategia`.
-2. Lámina de estilo (`/prueba-de-estilo`) → **validación 1: dirección y créditos**.
+2. Concepto propio del negocio (`/idear-concepto`, también en las demos rápidas) → lámina de estilo (`/prueba-de-estilo`) → **validación 1: dirección y créditos**.
 3. Guion e imágenes fijas (`/historia-con-scroll`) → **validación 2: portada en fijo** → clips y movimiento.
 4. `textos`, `interfaz`, `marca-movimiento`, `desarrollo`, `seo-local`.
 5. `/revision-antes-de-manu`: comprobadores, `revisor-movil`, `direccion-de-arte`, `revisor-frontera`, `revisor-seguridad`, `calidad`. Máximo dos rondas → **validación 3: web entera**.
@@ -53,6 +53,7 @@ Cada entrega es un archivo, no un mensaje. La sesión principal lleva `progreso.
 ## Listón de diseño
 
 - `docs/liston-de-calidad.md` manda. Si una página parece una plantilla o «hecha por IA», se devuelve aunque pase todos los comprobadores.
+- El nivel de una demo es `demos/peluqueria-raiz/`: cero créditos, un protagonista de principio a fin. Técnicas y puntos de partida por sector en `docs/inspiracion/biblioteca-3d.md`.
 - Referencias en `docs/inspiracion/`: se toma técnica y nivel, nunca marca ni efecto firma.
 - Antes de enseñar o publicar: `qa-criticas.py` y `qa-maquetacion.py` de `herramientas/` con `FALLOS: 0`, y las comprobaciones de `calidad`.
 - Las reglas de maquetación de Palanca siguen valiendo: nada más ancho que su tarjeta (`minmax(0, 1fr)`, `box-sizing: border-box`), ninguna barra fija tapa un botón, pestañas que caben en 390 px, lo pegajoso con fondo opaco, contraste propio en casillas y opciones.
@@ -63,4 +64,4 @@ Web estática en Cloudflare, datos en Supabase (UE, RLS en todas las tablas), co
 
 ## Skills
 
-385 skills: 261 heredadas de Palanca, 21 propias de la agencia y 103 externas elegidas en GitHub (SEO, blog, 3D, Cloudflare, ElevenLabs, vídeo), con origen y licencia en `.claude/skills/_externas-21dic.md`. Solo se ven las de `.claude/settings.json`; el resto se llama con `/nombre`. El catálogo heredado está en `docs/skills-catalogo-palanca.md`. Las skills de marketing de coreyhaines31 están pensadas para EE. UU.: aquí mandan estas reglas y el castellano de España.
+389 skills: 261 heredadas de Palanca, 23 propias de la agencia y 105 externas elegidas en GitHub (SEO, blog, 3D, Cloudflare, ElevenLabs, vídeo), con origen y licencia en `.claude/skills/_externas-21dic.md` y `_externas-23dic.md`. Solo se ven las de `.claude/settings.json`; el resto se llama con `/nombre`. El catálogo heredado está en `docs/skills-catalogo-palanca.md`. Las skills de marketing de coreyhaines31 están pensadas para EE. UU.: aquí mandan estas reglas y el castellano de España.
